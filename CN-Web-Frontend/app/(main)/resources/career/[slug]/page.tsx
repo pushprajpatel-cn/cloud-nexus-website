@@ -371,16 +371,37 @@ export default function JobDetailPage() {
                         </div>
                       </div>
 
-                      <div>
-                        <label className="block text-xs font-semibold mb-1.5 text-black/70 dark:text-white/60">{t("careerPost.resume", "Resume")}</label>
-                        <label className={`${inputCls} flex items-center gap-3 cursor-pointer`}>
-                          <Upload className="w-4 h-4 text-black/30 dark:text-white/30 flex-shrink-0" />
-                          <span className={`text-sm ${applyForm.resume ? "" : "text-black/30 dark:text-white/25"}`}>
-                            {applyForm.resume ? applyForm.resume.name : t("careerPost.uploadResume", "Upload your resume (PDF, DOC)")}
-                          </span>
-                          <input type="file" name="resume" accept=".pdf,.doc,.docx" onChange={handleFileChange} className="hidden" />
-                        </label>
-                      </div>
+                     <div>
+  <label className="block text-xs font-semibold mb-1.5 text-black/70 dark:text-white/60">
+    {t("careerPost.resume", "Resume")} <span className="text-[#4EB3E8]">*</span>
+  </label>
+ 
+  <label className={`${inputCls} flex items-center gap-3 cursor-pointer`}>
+    <Upload className="w-4 h-4 text-black/30 dark:text-white/30 flex-shrink-0" />
+ 
+    <span className={`text-sm ${applyForm.resume ? "" : "text-black/30 dark:text-white/25"}`}>
+      {applyForm.resume
+        ? applyForm.resume.name
+        : t("careerPost.uploadResume", "Upload your resume (PDF, DOC)")}
+    </span>
+ 
+    <input
+      type="file"
+      name="resume"
+      accept=".pdf,.doc,.docx"
+      onChange={handleFileChange}
+      className="hidden"
+      required
+    />
+  </label>
+ 
+  {!applyForm.resume && (
+    <p className="text-red-500 text-xs mt-1">
+      Resume is required
+    </p>
+  )}
+</div>
+ 
 
                       <button
                         type="submit"

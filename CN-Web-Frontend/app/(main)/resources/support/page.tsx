@@ -62,7 +62,7 @@ function TypingPlaceholder() {
 }
 
 /* ═══════ HERO SECTION ═══════ */
-const quickLinks: { icon: LucideIcon; label: string; desc: string }[] = [
+const quickLinks: { icon: React.ComponentType<React.SVGProps<SVGSVGElement>>; label: string; desc: string }[] = [
   { icon: MessageCircle, label: "Live Chat", desc: "Instant help" },
   { icon: BookOpen, label: "Docs", desc: "Guides & API" },
   { icon: HelpCircle, label: "FAQs", desc: "Quick answers" },

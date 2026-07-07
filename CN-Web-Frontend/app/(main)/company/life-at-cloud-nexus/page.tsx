@@ -349,7 +349,7 @@ const cultureHeroGallery = {
     "/images/fun-friday-dev-team/team-photo.png",
     "/images/cricket-photos/image-22.jpeg",
   ] as [string, string],
-  pillarMid: "/images/diwali-2025/IMG-20251018-WA0160.jpg",
+   pillarMid: "/images/diwali-2025/IMG-20251018-WA0160.jpg",
   pillarRight: "/images/inauguration-2025/image.jpeg",
 };
 

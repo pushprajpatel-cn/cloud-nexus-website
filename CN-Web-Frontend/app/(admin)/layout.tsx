@@ -84,15 +84,17 @@ function AdminShell({ children }: { children: React.ReactNode }) {
           })}
         </nav>
 
-        <div className="p-3 border-t border-black/[0.06] dark:border-white/[0.06]">
+        <div className="sticky bottom-0 p-3 border-t border-black/[0.06] dark:border-white/[0.06] bg-white dark:bg-[#111]">
           <button
             onClick={logout}
             className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-red-500/70 hover:bg-red-500/[0.06] hover:text-red-500 transition-all duration-200"
           >
             <LogOut className="w-4.5 h-4.5" strokeWidth={1.5} />
+           
             Sign Out
           </button>
         </div>
+ 
       </aside>
 
       {/* Main content */}

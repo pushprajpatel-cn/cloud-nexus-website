@@ -37,12 +37,21 @@ export default function AdminSignupPage() {
 
   useEffect(() => setMounted(true), []);
 
-  const passwordStrength = password.length === 0 ? 0 : password.length < 6 ? 1 : password.length < 10 ? 2 : 3;
+  const passwordStrength = password.length === 0 ? 0 : password.length < 8 ? 1 : password.length < 10 ? 2 : 3;
   const strengthLabels = ["", "Weak", "Medium", "Strong"];
   const strengthColors = ["", "#ef4444", "#f59e0b", "#22c55e"];
 
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
+     const passwordRegex =
+    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+ 
+  if (!passwordRegex.test(password)) {
+    setError(
+      "Password must contain at least 8 characters, one uppercase letter, one lowercase letter, one number, and one special character."
+    );
+    return;
+  }
     setLoading(true);
     setError("");
     try {
