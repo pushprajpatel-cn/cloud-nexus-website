@@ -1,0 +1,486 @@
+{
+  "employee_exit_policy": {
+    "document_title": "Employee Exit Management Policy",
+    "company_name": "CloudNexus",
+    "1_purpose": "This document defines the standard process for managing employee exits in a structured, compliant, and professional manner. The objective is to ensure smooth transition of responsibilities, protection of company assets and data, proper closure of employment obligations, and accurate Full-and-Final (FNF) settlement.",
+    "2_scope": {
+      "applies_to": [
+        "Full-time employees",
+        "Contract employees",
+        "Probationary employees",
+        "Interns and consultants (where applicable)"
+      ],
+      "covers": [
+        "Voluntary resignation",
+        "Termination",
+        "Contract completion",
+        "Retirement",
+        "Mutual separation"
+      ]
+    },
+    "3_exit_types": [
+      { "type": "Resignation", "description": "Employee voluntarily leaves the organization." },
+      { "type": "Termination", "description": "Employment ended by company due to performance, misconduct, or business reasons." },
+      { "type": "Contract Completion", "description": "Employment ends upon completion of agreed contract period." },
+      { "type": "Retirement", "description": "Employee exits upon reaching retirement eligibility." },
+      { "type": "Mutual Separation", "description": "Exit agreed mutually between employee and company." }
+    ],
+    "4_roles_and_responsibilities": {
+      "employee": [
+        "Submit resignation formally via HRMS/email.",
+        "Serve notice period as per employment contract.",
+        "Complete knowledge transfer.",
+        "Return company assets.",
+        "Clear all dues and obligations."
+      ],
+      "reporting_manager": [
+        "Acknowledge resignation.",
+        "Plan transition and handover.",
+        "Approve knowledge transfer completion.",
+        "Provide final performance feedback."
+      ],
+      "human_resources": [
+        "Validate exit request.",
+        "Initiate exit workflow.",
+        "Conduct exit interview.",
+        "Coordinate departmental clearances.",
+        "Process documentation and FNF settlement (only for people serving notice period)."
+      ],
+      "it_department": [
+        "Secure company data.",
+        "Revoke system access.",
+        "Recover devices and licenses."
+      ],
+      "finance_department": [
+        "Calculate Full & Final settlement.",
+        "Validate deductions and payments.",
+        "Release settlement payment."
+      ]
+    },
+    "5_exit_process_workflow": {
+      "step_1_resignation_submission": [
+        "Employee submits resignation through HRMS or official email.",
+        "HR acknowledges within 2 working days.",
+        "Notice period automatically calculated as per contract."
+      ],
+      "step_2_notice_period_management": {
+        "notice_period_rules": [
+          "Standard notice period: 90 days.",
+          "Employee must continue duties during notice period.",
+          "Leave during notice period requires manager approval."
+        ],
+        "early_release_or_buyout": [
+          "Employee may request early release.",
+          "Approval required from Manager and HR.",
+          "Salary equivalent to unserved notice may be deducted or adjusted."
+        ],
+        "responsibilities_during_notice_period": [
+          "Complete assigned tasks.",
+          "Support replacement hiring.",
+          "Prepare documentation and handover materials."
+        ]
+      },
+      "step_3_knowledge_transfer_and_handover": {
+        "employee_must_complete": [
+          "Project documentation.",
+          "Client communication transition.",
+          "Access credentials transfer (securely).",
+          "Status reports and pending tasks list.",
+          "Training sessions for replacement/team."
+        ],
+        "certification": "Manager must certify completion before clearance approval."
+      }
+    },
+    "6_asset_return_and_access_revocation": {
+      "company_assets_to_return": [
+        "Laptop/Desktop",
+        "Mobile devices",
+        "ID card & access badge",
+        "Security tokens",
+        "SIM cards",
+        "Documents or confidential files",
+        "Any other company-owned property"
+      ],
+      "condition_verification": "Condition verification must be recorded by HR.",
+      "system_access_closure": [
+        "Disable email access.",
+        "Revoke software licenses.",
+        "Remove VPN access.",
+        "Archive employee mailbox.",
+        "Transfer ownership of files and repositories.",
+        "Revoke all access from company infrastructure.",
+        "Remove the resource from all platforms, channels, and groups."
+      ]
+    },
+    "7_exit_interview": {
+      "purpose": [
+        "Understand employee feedback.",
+        "Identify organizational improvements.",
+        "Capture retention insights.",
+        "Document reasons for leaving."
+      ],
+      "participation": "Encouraged but optional."
+    },
+    "8_full_and_final_settlement": {
+      "8_1_components_included": {
+        "earnings": [
+          "Salary up to Last Working Day (LWD)",
+          "Leave encashment (if applicable)",
+          "Incentives/commissions due",
+          "Bonus (as per policy eligibility)",
+          "Expense reimbursements"
+        ],
+        "deductions": [
+          "Notice period recovery (if applicable)",
+          "Loan or salary advances",
+          "Asset damage or non-return",
+          "Statutory deductions",
+          "Other company liabilities"
+        ]
+      },
+      "8_2_fnf_calculation_process": [
+        "HR confirms clearance from all departments.",
+        "Attendance finalized till LWD.",
+        "Leave balance calculated.",
+        "Finance prepares settlement sheet.",
+        "Employee receives settlement statement.",
+        "Payment processed via payroll/bank transfer."
+      ],
+      "8_3_settlement_timeline": "FNF settlement will be processed within 5-20 working days from Last Working Day, subject to clearance completion."
+    },
+    "9_exit_documentation_issued": {
+      "documents": [
+        "Relieving Letter",
+        "Experience Letter",
+        "Final Payslip",
+        "FNF Settlement Statement",
+        "Service Certificate (if applicable)"
+      ],
+      "delivery_method": "Documents will be issued digitally via HRMS/email."
+    },
+    "10_compliance_and_confidentiality": [
+      "Employee remains bound by NDA and confidentiality obligations after exit.",
+      "Intellectual property created during employment remains company property.",
+      "Unauthorized data retention may lead to legal action."
+    ],
+    "11_clearance_approval_matrix": [
+      { "department": "Reporting Manager", "approval_required": "Knowledge Transfer", "completed": null },
+      { "department": "IT", "approval_required": "Asset & Access Clearance", "completed": null },
+      { "department": "Admin", "approval_required": "Facilities Clearance", "completed": null },
+      { "department": "Finance", "approval_required": "Financial Clearance", "completed": null },
+      { "department": "HR", "approval_required": "Final Approval", "completed": null }
+    ],
+    "12_record_management": {
+      "hr_will_securely_store": [
+        "Exit forms",
+        "Settlement records",
+        "Interview feedback",
+        "Clearance approvals"
+      ],
+      "retention_period": "3 years (as per legal compliance)."
+    },
+    "13_exceptions": "Any deviation from this policy requires written approval from HR Head or Senior Management.",
+    "14_policy_review": "This policy will be reviewed annually or when organizational or legal changes occur."
+  },
+
+  "employee_growth_and_transition_process": {
+    "title": "Employee Growth and Transition Process (Trainee to Senior Software Engineer)",
+    "overview": "This process outlines the journey for a new joiner to grow from a Trainee to a Senior Software Engineer, detailing the skills, experiences, and milestones that must be achieved at each stage. The process emphasizes clear performance expectations, skill development, and evaluation to ensure a smooth progression."
+  },
+
+  "employee_conduct_and_sop": {
+    "title": "Standard Operating Procedure - Employee Conduct and Guidelines",
+    "objective": "To establish clear guidelines and expectations for employees to maintain professionalism, efficiency, and alignment with organizational goals.",
+    "1_professional_conduct": {
+      "code_of_ethics": [
+        "Adhere to the organization's code of conduct, policies, and ethical standards.",
+        "Maintain a respectful and professional demeanour in all interactions, whether with colleagues, clients, or external stakeholders."
+      ],
+      "attendance_and_punctuality": [
+        "Report to work on time and adhere to the designated working hours.",
+        "Notify your manager in advance of any planned absences or delays."
+      ],
+      "workplace_etiquette": [
+        "Dress appropriately as per the organization's dress code policy.",
+        "Ensure a clean and organized workspace to promote productivity."
+      ]
+    },
+    "2_task_and_time_management": {
+      "work_allocation": [
+        "Complete all assigned tasks within the stipulated timelines.",
+        "Communicate proactively with managers if additional time or support is required."
+      ],
+      "planner_updates": [
+        "Regularly update assigned tasks in the project management tool (Planner).",
+        "Break tasks into smaller, actionable steps for clarity and efficiency."
+      ],
+      "time_tracking": [
+        "Log work hours accurately and submit time-tracking reports, if required."
+      ]
+    },
+    "3_communication": {
+      "internal_communication": [
+        "Use designated channels (Teams) for internal communication.",
+        "Respond to messages, emails, and requests promptly."
+      ],
+      "client_communication": [
+        "Follow communication protocols when interacting with clients.",
+        "Ensure all communications are professional, clear, and concise."
+      ],
+      "reporting": [
+        "Provide daily or weekly status updates to your reporting manager as required.",
+        "Report any issues or blockers that may affect task completion immediately."
+      ]
+    },
+    "4_performance_and_growth": {
+      "skill_development": [
+        "Participate in training sessions and upskill programs offered by the organization.",
+        "Stay updated on the latest tools, technologies, and trends relevant to your role."
+      ],
+      "performance_reviews": [
+        "Attend performance review meetings and actively seek feedback for improvement.",
+        "Set personal goals aligned with organizational objectives and work towards achieving them."
+      ]
+    },
+    "5_collaboration_and_teamwork": {
+      "team_participation": [
+        "Actively participate in team meetings, brainstorming sessions, and collaborative projects.",
+        "Share knowledge and expertise to contribute to team success."
+      ],
+      "cross_team_coordination": [
+        "Coordinate with other teams or departments as required for project execution.",
+        "Maintain a positive and cooperative attitude in all interactions.",
+        "All employees are required to regularly monitor their official email and Microsoft Teams channels during working hours.",
+        "Important communications must be acknowledged promptly using a reply, reaction, or confirmation message as applicable.",
+        "Action items assigned through email or Teams must be responded to within the expected timelines.",
+        "In case of unavailability, employees must inform their reporting manager in advance."
+      ]
+    },
+    "6_compliance_and_security": {
+      "policy_adherence": [
+        "Comply with all company policies, including confidentiality, data protection, and workplace safety."
+      ],
+      "it_and_security_protocols": [
+        "Use organizational devices and software responsibly.",
+        "Avoid unauthorized access, sharing, or misuse of company data."
+      ]
+    },
+    "7_feedback_and_suggestions": {
+      "feedback_channels": [
+        "Use formal channels to provide constructive feedback about processes, policies, or workplace concerns.",
+        "Suggest ideas for process improvements or innovation that benefit the organization."
+      ]
+    },
+    "standard_practices": [
+      "Attend daily standup meetings to discuss progress and roadblocks.",
+      "Be punctual for meetings, come prepared, and contribute actively.",
+      "Maintain proper documentation of all work and save files in designated locations."
+    ],
+    "key_performance_indicators": [
+      "Task completion rate and adherence to deadlines.",
+      "Quality of work delivered.",
+      "Collaboration and teamwork effectiveness.",
+      "Professional conduct and communication."
+    ],
+    "review_and_updates": [
+      "This SOP should be reviewed and updated semi-annually to reflect changes in organizational policies or operational procedures.",
+      "By following this SOP, employees can ensure their work aligns with the organization's standards, contributing to personal and organizational success."
+    ]
+  },
+
+  "performance_review_process": {
+    "title": "Performance Review Process",
+    "objective": "To establish a structured system for evaluating employee performance, providing constructive feedback, and ensuring alignment with organizational goals on a bi-weekly and monthly basis.",
+    "bi_weekly_review": {
+      "focus": "Short-term task completion, productivity, and immediate challenges.",
+      "review_process": [
+        {
+          "step": "Self-Evaluation",
+          "details": "Employees submit a brief weekly report highlighting tasks completed, challenges faced, and planned tasks for the next week."
+        },
+        {
+          "step": "Manager Review",
+          "details": "The manager evaluates the weekly report, compares it with planned deliverables, and provides immediate feedback."
+        },
+        {
+          "step": "Feedback and Next Steps",
+          "details": "Discuss areas for improvement and set goals for the upcoming week. Highlight any blockers or support needed from the team or management."
+        }
+      ]
+    },
+    "monthly_review": {
+      "focus": "Overall performance, growth, and contribution to long-term objectives.",
+      "review_process": [
+        {
+          "step": "Performance Summary",
+          "details": "Employees submit a detailed summary of monthly tasks, accomplishments, and contributions."
+        },
+        {
+          "step": "Manager Evaluation",
+          "details": "Assess employee performance based on the monthly review criteria. Identify patterns, strengths, and areas for improvement from weekly reviews."
+        },
+        {
+          "step": "One-on-One Review Meeting",
+          "details": "Discuss achievements, challenges, and growth opportunities with the employee. Provide constructive feedback and set objectives for the next month."
+        },
+        {
+          "step": "Action Plan",
+          "details": "Develop an actionable plan for the next month, focusing on skill enhancement, goal setting, and resource allocation."
+        }
+      ]
+    },
+    "feedback_delivery": [
+      "Focus on actionable points rather than general comments.",
+      "Highlight specific examples of achievements and areas of improvement.",
+      "Encourage two-way communication to understand employee concerns or suggestions."
+    ],
+    "outcomes_of_reviews": {
+      "recognition_and_rewards": "Recognize top performers with verbal praise, certificates, or bonuses.",
+      "performance_improvement_plans": "Employees scoring below 3 consistently may be placed on a PIP with clear improvement targets and timelines.",
+      "career_development": "Use review outcomes to identify candidates for promotions, training programs, or role transitions."
+    },
+    "summary": "This system ensures regular performance tracking, provides opportunities for growth, and aligns employee efforts with organizational goals."
+  },
+
+  "leadership_principles": [
+    { "number": 1, "title": "Customer Obsession", "description": "Give customers the highest priority in every decision. Understand their needs deeply and consistently strive to fulfill and exceed expectations." },
+    { "number": 2, "title": "Ownership", "description": "Act on behalf of the company at all times. Take responsibility for outcomes, think long-term, and drive results with accountability." },
+    { "number": 3, "title": "Invent and Simplify", "description": "Innovate continuously while keeping solutions simple and practical. Eliminate complexity and create efficient, straightforward processes." },
+    { "number": 4, "title": "Are Right, A Lot", "description": "Make informed decisions based on data, experience, and thoughtful judgment. Encourage transparency and ensure everyone stays informed and aligned." },
+    { "number": 5, "title": "Learn & Be Curious", "description": "Commit to continuous growth and learning. Stay curious, explore new possibilities, and evolve with changing environments." },
+    { "number": 6, "title": "Hire & Develop the Best", "description": "Hire ethically by selecting talented individuals who align with company values. Invest in people through strategic development, mentorship, and continuous improvement." },
+    { "number": 7, "title": "Insist on the Highest Standards", "description": "Raise the bar consistently by demonstrating productivity, quality, and excellence in execution." },
+    { "number": 8, "title": "Think Big", "description": "Set ambitious goals and embrace visionary thinking. Pursue ideas that create long-term impact and innovation." },
+    { "number": 9, "title": "Bias for Action", "description": "Speed is valuable. Prefer action over inaction and learn quickly through execution." },
+    { "number": 10, "title": "Frugality", "description": "Achieve more through resourcefulness and smart utilization of available resources." },
+    { "number": 11, "title": "Earn Trust", "description": "Build lasting trust with customers, partners, and employees through integrity, transparency, and reliability." },
+    { "number": 12, "title": "Dive Deep", "description": "Seek deep understanding before making decisions. Analyze details thoroughly and focus on root causes." },
+    { "number": 13, "title": "Unity", "description": "Promote teamwork and value the contribution of every individual toward shared success." },
+    { "number": 14, "title": "Have Backbone; Disagree & Commit", "description": "Respectfully challenge decisions when necessary. Once a decision is made, commit fully and execute with alignment." },
+    { "number": 15, "title": "Collaboration", "description": "Work closely with internal teams and external partners to achieve common goals and mutual success." }
+  ],
+
+  "onboarding_checklist": {
+    "title": "New Employee Onboarding Checklist",
+    "overview": "This checklist ensures a smooth onboarding experience for new employees, helping them integrate quickly into the organization while ensuring all administrative, technical, and compliance steps are completed.",
+    "1_pre_joining_preparation": {
+      "title": "Pre-Joining Preparation (Before Day 1)",
+      "offer_and_documentation": [
+        "Issue the formal Offer Letter and receive signed acceptance.",
+        "Send Employment Agreement / NDA.",
+        "Offer Letter mail response with signed NDA.",
+        "Collect required documents: Government ID / Passport, Address proof, Educational certificates, Previous employment documents, PAN / Tax details (if applicable), Bank account details, Passport-size photographs.",
+        "Background verification initiation (if applicable)."
+      ],
+      "internal_setup": [
+        "Create employee profile in HRMS.",
+        "Assign Employee ID.",
+        "Add employee to payroll system.",
+        "Prepare employment contract records."
+      ],
+      "it_and_workspace_setup": [
+        "Create official company email account.",
+        "Provide access to internal tools (Slack, Teams, Jira, CRM, etc.).",
+        "Set up system login credentials.",
+        "Add the joiner to respective channels and groups.",
+        "Prepare laptop, workstation, or other hardware.",
+        "Configure VPN or remote access if required."
+      ],
+      "team_preparation": [
+        "Notify team and stakeholders about the new joiner.",
+        "Assign a buddy or mentor for the first few weeks.",
+        "Schedule onboarding meetings."
+      ]
+    },
+    "2_first_day_onboarding": {
+      "welcome_and_introduction": [
+        "HR welcome session on Confluence.",
+        "Introduction to company culture, mission, and values.",
+        "Overview of company structure and key teams.",
+        "Team introduction meeting."
+      ],
+      "hr_formalities": [
+        "Verification of submitted documents.",
+        "Completion of HR forms and compliance documentation.",
+        "Payroll and benefits explanation.",
+        "Review of employment policies.",
+        "Completion of Employment Form 101."
+      ],
+      "it_setup_confirmation": [
+        "Verify system login access.",
+        "Confirm access to all required tools and platforms.",
+        "Security briefing (password policy, cybersecurity awareness)."
+      ],
+      "workplace_orientation": [
+        "Office tour (if onsite).",
+        "Introduction to facilities and amenities.",
+        "Explain attendance and leave management system."
+      ]
+    },
+    "3_first_week_activities": {
+      "role_and_expectations": [
+        "Role-specific orientation by manager.",
+        "Review job responsibilities and expectations.",
+        "Explain reporting structure.",
+        "Share KPIs and performance goals."
+      ],
+      "training_and_knowledge_transfer": [
+        "Product or service training.",
+        "Tool and system training.",
+        "Internal workflow processes."
+      ],
+      "compliance_and_policy_training": [
+        "Information security policies.",
+        "Code of conduct.",
+        "Data privacy and confidentiality guidelines."
+      ],
+      "team_integration": [
+        "Assign initial tasks.",
+        "Introduce ongoing projects.",
+        "Schedule regular check-ins with the manager."
+      ]
+    },
+    "4_first_month_integration": {
+      "performance_alignment": [
+        "Define short-term objectives.",
+        "Provide project assignments.",
+        "Conduct regular progress check-ins."
+      ],
+      "training_completion": [
+        "Complete mandatory training modules.",
+        "Access knowledge base or documentation."
+      ],
+      "feedback_session": [
+        "HR check-in to review onboarding experience.",
+        "Manager feedback on initial performance.",
+        "Address questions or concerns."
+      ]
+    },
+    "5_end_of_probation": {
+      "title": "End of Probation (If Applicable)",
+      "steps": [
+        "Conduct formal probation review.",
+        "Evaluate performance and cultural fit.",
+        "Confirm role continuation or improvement plan.",
+        "Update employment status in HR systems.",
+        "Send Probation Completion Mail."
+      ]
+    },
+    "6_compliance_and_record_management": [
+      "Store employee documents securely.",
+      "Ensure tax and payroll compliance.",
+      "Maintain signed policy acknowledgments."
+    ],
+    "optional_enhancements": {
+      "title": "Optional Enhancements (Modern Onboarding Practices)",
+      "items": [
+        "Pre-joining welcome email and onboarding kit.",
+        "Company swag or welcome package.",
+        "Digital onboarding portal.",
+        "30-60-90 day success plan.",
+        "Employee engagement activities.",
+        "Manager onboarding checklist."
+      ]
+    }
+  }
+}

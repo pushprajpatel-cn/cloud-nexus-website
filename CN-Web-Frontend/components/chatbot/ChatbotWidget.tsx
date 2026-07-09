@@ -5,8 +5,7 @@
  *
  * A floating chat widget that sits in the bottom-right corner of every page.
  * – Animated open/close toggle (framer-motion)
- * – Persists sessionId in sessionStorage so the conversation survives page
- *   navigation within the same tab, but resets on a new tab.
+ * – Calls the Cloud Nexus chatbot service (POST /chat).
  * – Keyword suggestion chips for quick-start prompts
  * – Streaming "typing" indicator while awaiting the bot response
  * – Full dark-mode support via Tailwind dark: variants
@@ -23,6 +22,7 @@ import {
   User,
   RotateCcw,
   ChevronDown,
+  ChevronRight,
 } from "lucide-react";
  
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -34,27 +34,53 @@ interface Message {
   role: Role;
   content: string;
   timestamp: Date;
+  /** WhatsApp-style paragraph chunks (set when response completes) */
+  paragraphs?: string[];
+  sourceLabels?: string[];
+  followUp?: string | null;
+  isStreaming?: boolean;
 }
- 
-interface ApiResponse {
-  sessionId: string;
-  intent: string | null;
-  answer: string;
-  meta?: Record<string, unknown>;
+
+interface ChatApiResponse {
+  response: string;
+  query_type: string;
+  retrieved_docs: unknown[];
+  sources: string;
+  source_labels?: string[];
+  follow_up?: string | null;
 }
- 
+
 // ─── Constants ────────────────────────────────────────────────────────────────
  
-const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
- 
-const SESSION_KEY = "chatbot_session_id";
+const CHATBOT_API_BASE =
+  process.env.NEXT_PUBLIC_CHATBOT_API_URL ?? "http://localhost:8000";
+
+const LOG_PREFIX = "[ChatbotWidget]";
+
+function chatLog(
+  level: "info" | "warn" | "error",
+  message: string,
+  details?: Record<string, unknown>,
+) {
+  const payload = details ? [message, details] : [message];
+  if (level === "error") {
+    console.error(LOG_PREFIX, ...payload);
+  } else if (level === "warn") {
+    console.warn(LOG_PREFIX, ...payload);
+  } else {
+    console.info(LOG_PREFIX, ...payload);
+  }
+}
  
 const WELCOME_MESSAGE: Message = {
   id: "welcome",
   role: "bot",
   content:
-    "Hi there! 👋 I'm the Cloud Nexus assistant. Ask me anything about our company, services, careers, technologies, or pricing!",
+    "Hi! I'm the Cloud Nexus assistant. Ask me about our company, services, careers, or tech stack.",
+  paragraphs: [
+    "Hi! I'm the Cloud Nexus assistant.",
+    "Ask me about our company, services, careers, or tech stack.",
+  ],
   timestamp: new Date(),
 };
  
@@ -77,6 +103,67 @@ function uid(): string {
  
 function formatTime(d: Date): string {
   return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+}
+
+function splitParagraphs(text: string): string[] {
+  return text
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+}
+
+/** Render **bold** markdown inline */
+function FormattedText({
+  text,
+  className = "",
+}: {
+  text: string;
+  className?: string;
+}) {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return (
+    <span className={className}>
+      {parts.map((part, i) =>
+        part.startsWith("**") && part.endsWith("**") ? (
+          <strong key={i} className="font-semibold">
+            {part.slice(2, -2)}
+          </strong>
+        ) : (
+          <span key={i}>{part}</span>
+        ),
+      )}
+    </span>
+  );
+}
+
+function SourcesCollapsible({ labels }: { labels: string[] }) {
+  const [open, setOpen] = useState(false);
+  if (!labels.length) return null;
+
+  return (
+    <div className="mt-1.5 max-w-[85%] self-start">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        className="flex items-center gap-1 text-[11px] text-black/45 dark:text-white/40 hover:text-[#4EB3E8] transition-colors px-1"
+        aria-expanded={open}
+      >
+        {open ? (
+          <ChevronDown className="w-3 h-3" strokeWidth={2} />
+        ) : (
+          <ChevronRight className="w-3 h-3" strokeWidth={2} />
+        )}
+        Sources ({labels.length})
+      </button>
+      {open && (
+        <ul className="mt-1 ml-4 text-[11px] text-black/50 dark:text-white/45 space-y-0.5 list-disc">
+          {labels.map((label) => (
+            <li key={label}>{label}</li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
 }
  
 // ─── Sub-components ───────────────────────────────────────────────────────────
@@ -104,11 +191,17 @@ function TypingIndicator() {
  
 interface MessageBubbleProps {
   message: Message;
+  showAvatar?: boolean;
+  showTimestamp?: boolean;
 }
- 
-function MessageBubble({ message }: MessageBubbleProps) {
+
+function MessageBubble({
+  message,
+  showAvatar = true,
+  showTimestamp = true,
+}: MessageBubbleProps) {
   const isUser = message.role === "user";
- 
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 8 }}
@@ -116,48 +209,87 @@ function MessageBubble({ message }: MessageBubbleProps) {
       transition={{ duration: 0.2 }}
       className={`flex items-end gap-2 ${isUser ? "flex-row-reverse" : "flex-row"} max-w-[85%] ${isUser ? "self-end" : "self-start"}`}
     >
-      {/* Avatar */}
-      <div
-        className={`flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center ${
-          isUser
-            ? "bg-[#4EB3E8] shadow-sm"
-            : "bg-[#4EB3E8]/15 border border-[#4EB3E8]/30"
-        }`}
-      >
-        {isUser ? (
-          <User className="w-3.5 h-3.5 text-white" strokeWidth={1.5} />
-        ) : (
-          <Bot className="w-3.5 h-3.5 text-[#4EB3E8]" strokeWidth={1.5} />
-        )}
-      </div>
- 
-      {/* Bubble */}
-      <div className="flex flex-col gap-1">
+      {showAvatar ? (
         <div
-          className={`px-4 py-2.5 rounded-2xl text-sm leading-relaxed shadow-sm ${
+          className={`flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center ${
+            isUser
+              ? "bg-[#4EB3E8] shadow-sm"
+              : "bg-[#4EB3E8]/15 border border-[#4EB3E8]/30"
+          }`}
+        >
+          {isUser ? (
+            <User className="w-3.5 h-3.5 text-white" strokeWidth={1.5} />
+          ) : (
+            <Bot className="w-3.5 h-3.5 text-[#4EB3E8]" strokeWidth={1.5} />
+          )}
+        </div>
+      ) : (
+        <div className="w-7 flex-shrink-0" aria-hidden />
+      )}
+
+      <div className="flex flex-col gap-1 min-w-0">
+        <div
+          className={`px-3.5 py-2 rounded-2xl text-sm leading-relaxed shadow-sm ${
             isUser
               ? "bg-[#4EB3E8] text-white rounded-br-sm"
               : "bg-white dark:bg-[#1a1a1a] text-black/80 dark:text-white/80 border border-black/[0.06] dark:border-white/[0.08] rounded-bl-sm"
-          }`}
+          } ${message.isStreaming ? "opacity-95" : ""}`}
         >
-          {/* Render newlines as <br /> */}
-          {message.content.split("\n").map((line, i) => (
-            <span key={i}>
-              {line}
-              {i < message.content.split("\n").length - 1 && <br />}
-            </span>
-          ))}
+          <FormattedText
+            text={message.content}
+            className={isUser ? "text-white" : ""}
+          />
         </div>
-        <span
-          className={`text-[10px] text-black/30 dark:text-white/25 ${isUser ? "text-right" : "text-left"} px-1`}
-        >
-          {formatTime(message.timestamp)}
-        </span>
+        {showTimestamp && (
+          <span
+            className={`text-[10px] text-black/30 dark:text-white/25 ${isUser ? "text-right" : "text-left"} px-1`}
+          >
+            {formatTime(message.timestamp)}
+          </span>
+        )}
       </div>
     </motion.div>
   );
 }
- 
+
+function BotTurn({
+  message,
+  onFollowUp,
+}: {
+  message: Message;
+  onFollowUp: (text: string) => void;
+}) {
+  const chunks =
+    message.paragraphs && message.paragraphs.length > 0
+      ? message.paragraphs
+      : [message.content];
+
+  return (
+    <div className="flex flex-col gap-2 self-start w-full">
+      {chunks.map((chunk, index) => (
+        <MessageBubble
+          key={`${message.id}-${index}`}
+          message={{ ...message, content: chunk, isStreaming: message.isStreaming && index === chunks.length - 1 }}
+          showAvatar={index === 0}
+          showTimestamp={index === chunks.length - 1 && !message.sourceLabels?.length && !message.followUp}
+        />
+      ))}
+      {message.sourceLabels && message.sourceLabels.length > 0 && !message.isStreaming && (
+        <SourcesCollapsible labels={message.sourceLabels} />
+      )}
+      {message.followUp && !message.isStreaming && (
+        <button
+          type="button"
+          onClick={() => onFollowUp(message.followUp!)}
+          className="self-start text-[11px] px-3 py-1.5 rounded-full border border-[#4EB3E8]/35 text-[#4EB3E8] bg-[#4EB3E8]/5 hover:bg-[#4EB3E8]/10 transition-colors ml-9 max-w-[85%] text-left"
+        >
+          {message.followUp}
+        </button>
+      )}
+    </div>
+  );
+}
+
 // ─── Main Component ───────────────────────────────────────────────────────────
  
 export function ChatbotWidget() {
@@ -165,19 +297,13 @@ export function ChatbotWidget() {
   const [messages, setMessages] = useState<Message[]>([WELCOME_MESSAGE]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [sessionId, setSessionId] = useState<string | null>(null);
+  const [isStreaming, setIsStreaming] = useState(false);
   const [showScrollBtn, setShowScrollBtn] = useState(false);
   const [hasUnread, setHasUnread] = useState(false);
  
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
- 
-  // ── Restore sessionId from sessionStorage ──
-  useEffect(() => {
-    const stored = sessionStorage.getItem(SESSION_KEY);
-    if (stored) setSessionId(stored);
-  }, []);
  
   // ── Auto-scroll to latest message ──
   const scrollToBottom = useCallback((smooth = true) => {
@@ -221,59 +347,234 @@ export function ChatbotWidget() {
     async (text: string) => {
       const trimmed = text.trim();
       if (!trimmed || isLoading) return;
- 
+
       const userMsg: Message = {
         id: uid(),
         role: "user",
         content: trimmed,
         timestamp: new Date(),
       };
- 
+
       setMessages((prev) => [...prev, userMsg]);
       setInput("");
       setIsLoading(true);
- 
-      try {
-        const res = await fetch(`${API_BASE}/chatbot/message`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: trimmed, sessionId }),
-        });
- 
-        if (!res.ok) {
-          throw new Error(`Server error ${res.status}`);
-        }
- 
-        const data: ApiResponse = await res.json();
- 
-        // Persist sessionId for the duration of the tab session
-        if (data.sessionId && data.sessionId !== sessionId) {
-          setSessionId(data.sessionId);
-          sessionStorage.setItem(SESSION_KEY, data.sessionId);
-        }
- 
+      setIsStreaming(false);
+
+      const streamEndpoint = `${CHATBOT_API_BASE}/chat/stream`;
+      const fallbackEndpoint = `${CHATBOT_API_BASE}/chat`;
+      const startedAt = performance.now();
+
+      chatLog("info", "Sending chat request", {
+        endpoint: streamEndpoint,
+        query: trimmed,
+        queryLength: trimmed.length,
+      });
+
+      const appendBotMessage = (content: string) => {
         const botMsg: Message = {
           id: uid(),
           role: "bot",
-          content: data.answer,
+          content,
           timestamp: new Date(),
         };
         setMessages((prev) => [...prev, botMsg]);
-      } catch {
-        const errMsg: Message = {
-          id: uid(),
-          role: "bot",
-          content:
-            "Oops, something went wrong on my end. Please try again in a moment.",
-          timestamp: new Date(),
-        };
-        setMessages((prev) => [...prev, errMsg]);
+      };
+
+      const finalizeBotTurn = (
+        msgId: string,
+        response: string,
+        sourceLabels: string[],
+        followUp: string | null | undefined,
+      ) => {
+        const paragraphs = splitParagraphs(response);
+        setMessages((prev) =>
+          prev.map((m) =>
+            m.id === msgId
+              ? {
+                  ...m,
+                  content: response,
+                  paragraphs: paragraphs.length > 0 ? paragraphs : [response],
+                  sourceLabels,
+                  followUp: followUp ?? null,
+                  isStreaming: false,
+                }
+              : m,
+          ),
+        );
+      };
+
+      const consumeStream = async (): Promise<boolean> => {
+        const res = await fetch(streamEndpoint, {
+          method: "POST",
+          headers: {
+            accept: "text/event-stream",
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ query: trimmed }),
+        });
+
+        if (!res.ok || !res.body) {
+          return false;
+        }
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+        let streamedContent = "";
+        let streamMsgId: string | null = null;
+        let sourceLabels: string[] = [];
+        let followUp: string | null = null;
+        let finalResponse = "";
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+
+          buffer += decoder.decode(value, { stream: true });
+          const parts = buffer.split("\n\n");
+          buffer = parts.pop() ?? "";
+
+          for (const part of parts) {
+            const line = part.trim();
+            if (!line.startsWith("data: ")) continue;
+
+            let payload: {
+              type?: string;
+              content?: string;
+              response?: string;
+              source_labels?: string[];
+              follow_up?: string | null;
+            };
+            try {
+              payload = JSON.parse(line.slice(6));
+            } catch {
+              continue;
+            }
+
+            if (payload.type === "token" && payload.content) {
+              streamedContent += payload.content;
+              setIsStreaming(true);
+              if (!streamMsgId) {
+                streamMsgId = uid();
+                const initial: Message = {
+                  id: streamMsgId,
+                  role: "bot",
+                  content: streamedContent,
+                  timestamp: new Date(),
+                  isStreaming: true,
+                };
+                setMessages((prev) => [...prev, initial]);
+              } else {
+                const content = streamedContent;
+                setMessages((prev) =>
+                  prev.map((m) =>
+                    m.id === streamMsgId ? { ...m, content, isStreaming: true } : m,
+                  ),
+                );
+              }
+            } else if (payload.type === "done") {
+              finalResponse = payload.response?.trim() || streamedContent;
+              sourceLabels = payload.source_labels ?? [];
+              followUp = payload.follow_up ?? null;
+            }
+          }
+        }
+
+        if (!streamedContent && !finalResponse) return false;
+
+        const resolved = finalResponse || streamedContent;
+        if (streamMsgId) {
+          finalizeBotTurn(streamMsgId, resolved, sourceLabels, followUp);
+        } else {
+          appendBotMessage(resolved);
+        }
+
+        chatLog("info", "Chat stream completed", {
+          endpoint: streamEndpoint,
+          durationMs: Math.round(performance.now() - startedAt),
+          responseLength: resolved.length,
+          sourceCount: sourceLabels.length,
+          hasFollowUp: Boolean(followUp),
+        });
+        return true;
+      };
+
+      try {
+        const streamed = await consumeStream();
+        if (streamed) return;
+
+        chatLog("warn", "Stream unavailable, falling back to /chat", {
+          streamEndpoint,
+          fallbackEndpoint,
+        });
+
+        const res = await fetch(fallbackEndpoint, {
+          method: "POST",
+          headers: {
+            accept: "application/json",
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ query: trimmed }),
+        });
+
+        const durationMs = Math.round(performance.now() - startedAt);
+
+        if (!res.ok) {
+          const errorBody = await res.text().catch(() => "");
+          chatLog("error", "Chat request failed", {
+            endpoint: fallbackEndpoint,
+            status: res.status,
+            statusText: res.statusText,
+            durationMs,
+            errorBody: errorBody.slice(0, 500),
+          });
+          throw new Error(`Server error ${res.status}`);
+        }
+
+        const data: ChatApiResponse = await res.json();
+
+        chatLog("info", "Chat response received", {
+          endpoint: fallbackEndpoint,
+          status: res.status,
+          durationMs,
+          query_type: data.query_type,
+          responseLength: data.response?.length ?? 0,
+          retrievedDocsCount: data.retrieved_docs?.length ?? 0,
+          hasSources: Boolean(data.sources?.trim()),
+        });
+
+        const labels = data.source_labels ?? [];
+        const followUp = data.follow_up ?? null;
+        const paragraphs = splitParagraphs(data.response);
+
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: uid(),
+            role: "bot",
+            content: data.response,
+            paragraphs: paragraphs.length > 0 ? paragraphs : [data.response],
+            sourceLabels: labels,
+            followUp,
+            timestamp: new Date(),
+          },
+        ]);
+      } catch (err) {
+        chatLog("error", "Chat request error", {
+          endpoint: streamEndpoint,
+          durationMs: Math.round(performance.now() - startedAt),
+          error: err instanceof Error ? err.message : String(err),
+        });
+        appendBotMessage(
+          "Oops, something went wrong on my end. Please try again in a moment.",
+        );
       } finally {
         setIsLoading(false);
+        setIsStreaming(false);
         setTimeout(() => inputRef.current?.focus(), 50);
       }
     },
-    [isLoading, sessionId],
+    [isLoading],
   );
  
   // ── Keyboard handler for textarea ─────────────────────────────────────────
@@ -289,9 +590,8 @@ export function ChatbotWidget() {
  
   // ── Reset conversation ────────────────────────────────────────────────────
   const resetChat = useCallback(() => {
+    chatLog("info", "Conversation reset");
     setMessages([WELCOME_MESSAGE]);
-    setSessionId(null);
-    sessionStorage.removeItem(SESSION_KEY);
     setInput("");
     setTimeout(() => inputRef.current?.focus(), 50);
   }, []);
@@ -375,10 +675,14 @@ export function ChatbotWidget() {
                 onScroll={handleScroll}
                 className="flex-1 overflow-y-auto px-4 py-4 flex flex-col gap-4 scroll-smooth"
               >
-                {messages.map((msg) => (
-                  <MessageBubble key={msg.id} message={msg} />
-                ))}
-                {isLoading && <TypingIndicator />}
+                {messages.map((msg) =>
+                  msg.role === "bot" ? (
+                    <BotTurn key={msg.id} message={msg} onFollowUp={sendMessage} />
+                  ) : (
+                    <MessageBubble key={msg.id} message={msg} />
+                  ),
+                )}
+                {isLoading && !isStreaming && <TypingIndicator />}
                 <div ref={messagesEndRef} />
               </div>
  

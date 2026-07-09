@@ -1,4 +1,5 @@
-import knowledgeBase from "../data/chatbot-knowledge-base.json" assert { type: "json" };
+// import knowledgeBase from "../data/chatbot-knowledge-base.json" assert { type: "json" };
+import knowledgeBase from "../data/chatbot-knowledge-base.json";
 
 export type KB = typeof knowledgeBase;
 

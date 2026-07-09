@@ -1,0 +1,528 @@
+[
+  {
+    "category": "About the Company",
+    "questions": [
+      "What is CloudNexus?",
+      "Tell me about CloudNexus",
+      "What does CloudNexus do?",
+      "About CloudNexus",
+      "tell me about cloud nexus",
+      "explain cloudnexus",
+      "who is cloudnexus",
+      "describe cloudnexus",
+      "what is cloud nexus"
+    ],
+    "answer": "CloudNexus (CloudNexus Technologies) is a full-service IT solutions and software development company founded on January 19, 2025. We bring together engineers, designers, and strategists to deliver custom software, mobile apps, cloud solutions, and AI-driven automation for businesses of all sizes."
+  },
+  {
+    "category": "About the Company",
+    "questions": [
+      "Where is CloudNexus located?",
+      "CloudNexus location",
+      "CloudNexus office locations",
+      "Where is CloudNexus based?"
+    ],
+    "answer": "Our headquarters is in Bhopal, Madhya Pradesh, India. We also have a development center in Hyderabad, Telangana, and a technology hub in Bengaluru, Karnataka. We serve clients globally across multiple time zones."
+  },
+  {
+    "category": "About the Company",
+    "questions": [
+      "When was CloudNexus founded?",
+      "CloudNexus founding date",
+      "When did CloudNexus start?"
+    ],
+    "answer": "CloudNexus was founded on January 19, 2025, with a mission to bridge the gap between business needs and technology."
+  },
+  {
+    "category": "About the Company",
+    "questions": [
+      "Who are the founders of CloudNexus?",
+      "CloudNexus leadership",
+      "Who leads CloudNexus?",
+      "CloudNexus founders"
+    ],
+    "answer": "CloudNexus is led by Kaustubh Singh (Founder & CEO), Yash Singh (CTO), and Aryan Patel (CMO). Together they drive strategic vision, technology architecture, and brand growth."
+  },
+  {
+    "category": "About the Company",
+    "questions": [
+      "How big is the CloudNexus team?",
+      "CloudNexus team size",
+      "How many employees at CloudNexus?",
+      "Team size"
+    ],
+    "answer": "We have 90+ in-house engineers including 20+ senior developers, organized into specialized squads — Beyonders (Development), Eternals (Data/AI), and Ariba (DevOps)."
+  },
+  {
+    "category": "Services",
+    "questions": [
+      "What services does CloudNexus offer?",
+      "CloudNexus services",
+      "What can CloudNexus do?",
+      "List of services"
+    ],
+    "answer": "We offer 20+ services across three categories:\n\nIntelligent Automation — AI/ML, Digital Transformation, Cybersecurity, Technology Consulting\n\nSoftware Engineering — Web & Mobile Development, SaaS, MVP, UI/UX, IT Consulting, Hire Developers\n\nDigital Automation — Cloud Services, DevOps, E-Commerce, Digital Marketing, Product Engineering, WordPress"
+  },
+  {
+    "category": "Services",
+    "questions": [
+      "Does CloudNexus build mobile apps?",
+      "Mobile app development",
+      "Can you build mobile apps?",
+      "iOS and Android development"
+    ],
+    "answer": "Yes. We build native apps for iOS (Swift) and Android (Kotlin/Java), and cross-platform apps using Flutter and React Native. We help you pick the right approach based on your budget and user needs."
+  },
+  {
+    "category": "Services",
+    "questions": [
+      "Can you help build an MVP?",
+      "MVP development",
+      "Build minimum viable product",
+      "MVP services"
+    ],
+    "answer": "Absolutely. Our MVP Development service covers prototype design, single-feature MVP builds, full MVP development, and scaling from MVP to a production-ready product. A typical MVP takes 4–8 weeks."
+  },
+  {
+    "category": "Services",
+    "questions": [
+      "Do you offer UI/UX design services?",
+      "UI/UX design",
+      "Design services",
+      "User interface design"
+    ],
+    "answer": "Yes — we offer research-backed, conversion-driven design including UI/UX for web and mobile, visual design, interaction design, design testing, and consulting. We use tools like Figma and Adobe XD."
+  },
+  {
+    "category": "Services",
+    "questions": [
+      "Can CloudNexus develop a SaaS product?",
+      "SaaS development",
+      "Build SaaS platform",
+      "SaaS services"
+    ],
+    "answer": "Yes. We build purpose-built, multi-tenant SaaS platforms with subscription billing, cloud-native infrastructure, API integrations, and built-in security & compliance."
+  },
+  {
+    "category": "Services",
+    "questions": [
+      "What cybersecurity services do you provide?",
+      "Cybersecurity services",
+      "Security services",
+      "Information security"
+    ],
+    "answer": "We offer end-to-end security services including penetration testing, data encryption, threat monitoring (SOC), compliance readiness (SOC 2, HIPAA, GDPR), incident response, and cloud security."
+  },
+  {
+    "category": "Services",
+    "questions": [
+      "Do you offer dedicated developer hiring?",
+      "Hire developers",
+      "Dedicated developers",
+      "Developer hiring services"
+    ],
+    "answer": "Yes. You can hire pre-vetted dedicated developers — front-end, back-end, mobile, database, DevOps, or full-team pods — as a flexible extension of your organization."
+  },
+  {
+    "category": "Pricing & Timelines",
+    "questions": [
+      "How much does a project cost?",
+      "Project pricing",
+      "Cost estimate",
+      "How much do you charge?",
+      "Pricing"
+    ],
+    "answer": "Pricing is customized based on scope, technology, timeline, and team size. We offer three models: Fixed Price (defined scope), Time & Material (flexible/evolving requirements), and Dedicated Team (ongoing development). Book a free consultation for a personalized estimate."
+  },
+  {
+    "category": "Pricing & Timelines",
+    "questions": [
+      "What is the Time & Material pricing model?",
+      "Time and Material pricing",
+      "T&M pricing",
+      "Flexible pricing model"
+    ],
+    "answer": "You pay for actual hours worked. This model is best suited for long-term projects with evolving or unclear requirements, allowing flexible scope changes as the project progresses."
+  },
+  {
+    "category": "Pricing & Timelines",
+    "questions": [
+      "How long does it take to build a web application?",
+      "Web application timeline",
+      "Development timeline",
+      "Project duration"
+    ],
+    "answer": "Typically 2–4 months. Here's a general breakdown:\n\nSimple app / landing page: 2–4 weeks\nWeb application: 2–4 months\nMobile app: 3–6 months\nEnterprise solution: 6–12 months"
+  },
+  {
+    "category": "Pricing & Timelines",
+    "questions": [
+      "Do you offer a free consultation?",
+      "Free consultation",
+      "Strategy session",
+      "Initial consultation"
+    ],
+    "answer": "Yes — book a free 30-minute strategy session with our senior architects at cloudnexus.in/resources/free-consultation. You'll get a custom project roadmap, budget estimate, and the session is NDA-protected with zero obligation."
+  },
+  {
+    "category": "Technology",
+    "questions": [
+      "What technologies does CloudNexus use?",
+      "Tech stack",
+      "Technology stack",
+      "Technologies used",
+      "Programming languages"
+    ],
+    "answer": "Our stack covers:\n\nFrontend: React, Next.js, Angular, Vue.js, TypeScript\nBackend: Node.js, Python, Java, Spring Boot, Go, .NET Core\nMobile: Flutter, React Native, Swift (iOS), Kotlin (Android)\nCloud: AWS, Azure, GCP\nDatabases: PostgreSQL, MongoDB, MySQL, Redis\nAI/ML: TensorFlow, PyTorch, OpenAI, LangChain"
+  },
+  {
+    "category": "Technology",
+    "questions": [
+      "Does CloudNexus work with AWS, Azure, or Google Cloud?",
+      "Cloud platforms",
+      "AWS Azure GCP",
+      "Cloud services"
+    ],
+    "answer": "Yes — all three. We handle cloud architecture, migration, implementation, and managed services across AWS, Azure, and GCP."
+  },
+  {
+    "category": "Technology",
+    "questions": [
+      "Can you help migrate my existing system to the cloud?",
+      "Cloud migration",
+      "System migration",
+      "Move to cloud"
+    ],
+    "answer": "Yes. We handle end-to-end cloud migration — infrastructure assessment, architecture redesign, data migration, and post-migration optimization. We've done this for clients across healthcare, fintech, and manufacturing."
+  },
+  {
+    "category": "Technology",
+    "questions": [
+      "Do you build AI and Machine Learning solutions?",
+      "AI ML solutions",
+      "Artificial intelligence",
+      "Machine learning development"
+    ],
+    "answer": "Yes. We build custom AI/ML solutions including predictive analytics, NLP, computer vision, generative AI (LLMs), recommendation engines, and data pipelines. These are production-ready solutions tailored to your business."
+  },
+  {
+    "category": "Process & Quality",
+    "questions": [
+      "What is CloudNexus's development process?",
+      "Development process",
+      "Software development methodology",
+      "Agile process"
+    ],
+    "answer": "We follow a 6-phase Agile process:\n\n1. Discovery & Requirements\n2. Consolidation & Planning (user stories, wireframes)\n3. UI/UX Design (high-fidelity mockups, prototypes)\n4. Development Sprints (2-week Agile sprints)\n5. Testing & QA (unit, integration, performance, security testing)\n6. Launch & Post-launch Support (CI/CD, monitoring, SLA)"
+  },
+  {
+    "category": "Process & Quality",
+    "questions": [
+      "How do you ensure the quality of your code?",
+      "Code quality",
+      "Quality assurance",
+      "Testing process"
+    ],
+    "answer": "Through Agile methodology, code reviews, automated testing (Jest, Selenium, Cypress, Playwright), CI/CD pipelines, performance checks, and security audits. Every sprint ends with a demo and QA sign-off."
+  },
+  {
+    "category": "Process & Quality",
+    "questions": [
+      "Is my project idea safe?",
+      "Confidentiality",
+      "NDA",
+      "Project security",
+      "Idea protection"
+    ],
+    "answer": "Yes. We sign a mutual NDA before every engagement. All repositories are encrypted, employees sign confidentiality agreements, and our development centers are CCTV-monitored 24/7."
+  },
+  {
+    "category": "Process & Quality",
+    "questions": [
+      "What compliance standards does CloudNexus follow?",
+      "Compliance",
+      "Security standards",
+      "Certifications"
+    ],
+    "answer": "We are compliant with HIPAA, SOC 2, GDPR, and PCI-DSS Level 1 — making us suitable for healthcare, fintech, e-commerce, and enterprise clients."
+  },
+  {
+    "category": "Process & Quality",
+    "questions": [
+      "Do you provide post-launch support?",
+      "Post-launch support",
+      "Maintenance",
+      "Support services",
+      "After launch"
+    ],
+    "answer": "Yes — we provide ongoing bug fixes, security updates, performance monitoring, feature enhancements, and 24/7 support based on your agreed SLA."
+  },
+  {
+    "category": "Industries & Clients",
+    "questions": [
+      "What industries does CloudNexus serve?",
+      "Industries served",
+      "Industry verticals",
+      "Target industries"
+    ],
+    "answer": "15+ industries including Healthcare, E-Commerce, Fintech, Education, Banking & Finance, Transport & Logistics, Real Estate, Travel & Hospitality, Media & Entertainment, Manufacturing, Oil & Gas, Social Networking, On-Demand Delivery, Home Services, and mCommerce."
+  },
+  {
+    "category": "Industries & Clients",
+    "questions": [
+      "Does CloudNexus work with startups or only large companies?",
+      "Startup projects",
+      "Company size",
+      "Client types"
+    ],
+    "answer": "Both. We work with early-stage startups, YC/Tiger Global/Accel-backed ventures, and Fortune 500 enterprises. Our flexible engagement models scale to any team or budget size."
+  },
+  {
+    "category": "Industries & Clients",
+    "questions": [
+      "Can you share some past projects?",
+      "Case studies",
+      "Previous work",
+      "Portfolio",
+      "Past projects"
+    ],
+    "answer": "Yes, notable projects include:\n\nCHORUS — Cross-platform healthcare app for Google (99.9% uptime)\nCartFlow — AI-powered headless e-commerce (38% increase in average order value)\nFleetTrack — IoT fleet management reducing fuel costs by 25%\nFinSmart — AI finance app with 95% fraud detection accuracy\nPayBridge — Payment gateway processing $500M+ annually (99.99% uptime)"
+  },
+  {
+    "category": "Contact & Communication",
+    "questions": [
+      "How can I contact CloudNexus?",
+      "Contact information",
+      "Contact details",
+      "Get in touch",
+      "Reach CloudNexus"
+    ],
+    "answer": "📧 Email: work@cloudnexus.in\n📞 Phone/WhatsApp: +91 87938 30447\n🕐 Working hours: Monday–Saturday, 9 AM–7 PM IST\nResponse time: Within 24 hours"
+  },
+  {
+    "category": "Contact & Communication",
+    "questions": [
+      "How do you communicate during an ongoing project?",
+      "Project communication",
+      "Communication process",
+      "Project updates"
+    ],
+    "answer": "Through daily standups, bi-weekly sprint demos, sprint reports, and dedicated channels on Slack, Jira, and Confluence. You get full visibility at every stage with no surprises."
+  },
+  {
+    "category": "Careers",
+    "questions": [
+      "Is CloudNexus hiring?",
+      "Job openings",
+      "Careers",
+      "Open positions",
+      "Are you hiring?"
+    ],
+    "answer": "Yes! We're always looking for talented engineers, designers, and strategists. Visit cloudnexus.in/resources/career to see open positions or email your resume to hr@cloudnexus.in."
+  },
+  {
+    "category": "Careers",
+    "questions": [
+      "What are the benefits of working at CloudNexus?",
+      "Employee benefits",
+      "Work benefits",
+      "Company perks"
+    ],
+    "answer": "12+ unique perks including:\n\nCompetitive salary with performance bonuses\nAir accident cover up to ₹2 Crores, accidental cover up to ₹50 Lakhs\nComplimentary meals (breakfast, lunch, dinner)\nPS5 chill room, monthly team outings\nAnnual learning budget, sponsored certifications\n5-day work week, remote flexibility"
+  },
+  {
+    "category": "Careers",
+    "questions": [
+      "What is the work culture like at CloudNexus?",
+      "Work culture",
+      "Company culture",
+      "Work environment"
+    ],
+    "answer": "Innovation-first, collaborative, and inclusive. We have a merit-based recognition system, clear career paths, mentorship programs, open-door leadership, and a 4.8 Glassdoor rating."
+  },
+  {
+    "category": "Careers",
+    "questions": [
+      "How do I apply for a job at CloudNexus?",
+      "Apply for job",
+      "Job application",
+      "How to apply",
+      "Career application"
+    ],
+    "answer": "Visit cloudnexus.in/resources/career to view all open positions and apply online. You can also email your resume directly to hr@cloudnexus.in."
+  },
+  {
+    "category": "Architecture & Technical Deep-Dives",
+    "questions": [
+      "How do you handle scalability for applications?",
+      "Scalability",
+      "Scale applications",
+      "High traffic handling",
+      "Millions of users"
+    ],
+    "answer": "We design for scale from day one using cloud-native architectures on AWS/Azure/GCP. Our approach includes:\n\nHorizontal auto-scaling via Kubernetes and cloud-native auto-scaling groups\nLoad balancing with NGINX or AWS ALB across microservices\nCaching layers using Redis to reduce database pressure\nEvent-driven architecture with Kafka for async workloads\nDatabase sharding and read replicas for high-throughput queries\nCDN distribution via CloudFront or multi-CDN setups for static assets\n\nA real example: We built CartFlow's e-commerce backend to handle 50K+ concurrent users during flash sales on AWS with zero downtime."
+  },
+  {
+    "category": "Architecture & Technical Deep-Dives",
+    "questions": [
+      "What is your approach to microservices vs monolith?",
+      "Microservices or monolith",
+      "Architecture choice",
+      "Monolithic vs microservices"
+    ],
+    "answer": "We evaluate based on three factors — team size, scale requirements, and project maturity:\n\nMonolith first for MVPs, early-stage startups, or projects under 12 months — faster to build, easier to debug, lower operational overhead\n\nMicroservices when the product has distinct, independently-scalable domains (auth, payments, notifications), multiple teams working in parallel, or strict SLA requirements per domain\n\nModular monolith as a middle ground — clean internal separation without the deployment complexity of microservices\n\nWe've migrated legacy monoliths to microservices for enterprise clients (like BuildCorp's ERP modernization) and deliberately kept others as monoliths when distributed complexity wasn't justified."
+  },
+  {
+    "category": "Architecture & Technical Deep-Dives",
+    "questions": [
+      "How do you manage database schema migrations in production?",
+      "Database migrations",
+      "Schema migrations",
+      "Zero downtime migrations"
+    ],
+    "answer": "We follow a zero-downtime migration strategy:\n\nExpand-contract pattern — add new columns/tables first, backfill data, then remove old ones in a subsequent release\nBackward-compatible migrations — new code works with both old and new schema during the transition window\nBlue-green deployments — traffic is shifted after migration validation, not before\nAutomated migration tooling — Prisma Migrate, Flyway, or Liquibase with version-controlled migration files\nRollback scripts prepared and tested before every production migration\n\nThis approach has kept our clients at 99.9%+ uptime even during major schema changes."
+  },
+  {
+    "category": "Architecture & Technical Deep-Dives",
+    "questions": [
+      "How do you architect a multi-tenant SaaS application?",
+      "Multi-tenant SaaS",
+      "SaaS architecture",
+      "Tenant isolation"
+    ],
+    "answer": "We evaluate three isolation tiers based on security requirements and cost:\n\nShared database, shared schema — tenant ID column on every table. Lowest cost, suitable for SMB SaaS with standard compliance needs\n\nShared database, separate schema — each tenant gets their own schema within one database. Good balance of isolation and cost\n\nSeparate database per tenant — maximum isolation, required for HIPAA/SOC 2 heavy clients or enterprise contracts\n\nBeyond data isolation, we also isolate compute (per-tenant Kubernetes namespaces or Lambda functions), implement row-level security in PostgreSQL, and use JWT-based tenant context propagation across services."
+  },
+  {
+    "category": "Security & Compliance",
+    "questions": [
+      "How does CloudNexus handle security in the software development lifecycle?",
+      "SSDLC",
+      "Security in development",
+      "Secure development lifecycle"
+    ],
+    "answer": "Security is embedded at every phase, not bolted on at the end:\n\nDesign phase — threat modeling (STRIDE), data flow diagrams, security requirement specifications\nDevelopment — static code analysis (SonarQube, Semgrep), dependency vulnerability scanning (Snyk, OWASP Dependency-Check), secrets management (AWS Secrets Manager / HashiCorp Vault)\nTesting — DAST scanning (OWASP ZAP), penetration testing, API fuzzing\nDeployment — DevSecOps pipelines with security gates, container image scanning (Trivy), infrastructure-as-code scanning (Checkov)\nPost-launch — continuous threat monitoring via SIEM, automated alerting, and scheduled pen tests\n\nWe are compliant with HIPAA, SOC 2, GDPR, and PCI-DSS Level 1."
+  },
+  {
+    "category": "Security & Compliance",
+    "questions": [
+      "How do you ensure compliance for sensitive data?",
+      "Data compliance",
+      "HIPAA compliance",
+      "Sensitive data handling",
+      "Financial data compliance"
+    ],
+    "answer": "Compliance is built into our engagement model from day one:\n\nWe sign a mutual NDA before any discovery call\nA dedicated compliance checklist is part of our requirements phase — mapping features to regulatory controls (e.g., HIPAA's PHI handling, PCI-DSS's cardholder data requirements)\nData classification is done upfront — what data is sensitive, where it lives, how it's transmitted, and who can access it\nEncryption at rest and in transit (AES-256, TLS 1.3) is mandatory for all sensitive data\nAudit logging and access control (RBAC/ABAC) are built into the architecture\nPost-launch, we provide compliance documentation and audit artifacts ready for SOC 2 or HIPAA audits\n\nOur CHORUS project for Google's healthcare division is a real example of HIPAA-compliant delivery with zero security breaches."
+  },
+  {
+    "category": "AI & Machine Learning",
+    "questions": [
+      "Can you build a custom AI model trained on our data?",
+      "Custom AI model",
+      "Train AI model",
+      "Proprietary data AI"
+    ],
+    "answer": "Yes. Our typical pipeline for custom model development:\n\nData audit — assess data quality, volume, labeling needs, and PII risks\nData anonymization/pseudonymization — PII is stripped or tokenized before training\nInfrastructure isolation — training runs in your cloud account or an air-gapped environment; data never leaves your control boundary\nModel training — using TensorFlow, PyTorch, or fine-tuning foundation models (GPT, LLaMA, Mistral) via LangChain or direct API\nEvaluation & validation — accuracy benchmarks, bias audits, adversarial testing\nDeployment — model served via a secure REST/gRPC API with versioning and rollback capability\n\nAll training data and model artifacts remain your intellectual property. We sign IP assignment agreements as part of the engagement."
+  },
+  {
+    "category": "AI & Machine Learning",
+    "questions": [
+      "What is your experience with RAG and LLM-powered applications?",
+      "RAG",
+      "Retrieval Augmented Generation",
+      "LLM applications",
+      "LLM development",
+      "how does RAG work",
+      "RAG experience",
+      "retrieval augmented generation experience",
+      "LLM powered apps",
+      "generative AI apps",
+      "build LLM application",
+      "large language model"
+    ],
+    "answer": "Significant. We build production RAG systems using:\n\nVector databases — Pinecone, Weaviate, or pgvector (PostgreSQL extension) for semantic search\nEmbedding models — OpenAI text-embedding-ada-002, Sentence Transformers for open-source alternatives\nOrchestration — LangChain or LlamaIndex for retrieval pipelines, reranking, and context injection\nLLM backends — OpenAI GPT-4, Anthropic Claude, or self-hosted Mistral/LLaMA for cost/privacy control\nEvaluation — RAG evaluation with RAGAS for faithfulness, relevance, and groundedness metrics\n\nUse cases we've built: internal document Q&A systems, AI customer support agents, legal contract analyzers, and personalized learning engines like LearnAI."
+  },
+  {
+    "category": "DevOps & Infrastructure",
+    "questions": [
+      "How do you set up CI/CD pipelines?",
+      "CI/CD",
+      "Continuous integration",
+      "Deployment pipeline",
+      "Zero downtime deployment"
+    ],
+    "answer": "Our standard CI/CD setup uses GitHub Actions or GitLab CI with the following pipeline stages:\n\nLint & static analysis — ESLint, SonarQube, Prettier\nUnit & integration tests — Jest, pytest with coverage thresholds\nSecurity scan — Snyk, Trivy, Semgrep\nBuild & containerize — Docker image built and pushed to ECR/GCR/ACR\nStaging deploy — auto-deployed to staging with smoke tests\nProduction deploy — using blue-green or canary deployment via Kubernetes or AWS CodeDeploy\nPost-deploy validation — health checks, synthetic monitoring, automatic rollback on failure\n\nFeature flags (via LaunchDarkly or Unleash) allow us to ship code continuously while controlling feature exposure independently."
+  },
+  {
+    "category": "DevOps & Infrastructure",
+    "questions": [
+      "How do you handle infrastructure-as-code?",
+      "Infrastructure as code",
+      "IaC",
+      "Terraform",
+      "Cloud governance"
+    ],
+    "answer": "We use Terraform as our primary IaC tool with:\n\nRemote state management in S3 + DynamoDB locking (for AWS) or Terraform Cloud\nModule-based architecture — reusable modules for VPC, EKS clusters, RDS, IAM roles\nEnvironment parity — dev/staging/prod are provisioned from the same Terraform codebase with variable overrides\nDrift detection — Terraform Cloud or Atlantis for PR-based plan/apply workflows\nGovernance — AWS Organizations + SCPs for account-level guardrails, IAM least-privilege policies, mandatory tagging for cost allocation, CloudTrail for audit logging\n\nFor large enterprise clients, we also implement Landing Zone architectures (AWS Control Tower or Azure Landing Zones) for multi-account governance."
+  },
+  {
+    "category": "Engagement & Project Management",
+    "questions": [
+      "How do you manage projects where requirements change?",
+      "Changing requirements",
+      "Flexible development",
+      "Agile changes",
+      "Scope changes"
+    ],
+    "answer": "This is where our Time & Material Agile model excels:\n\nEvery 2-week sprint starts with a backlog refinement — priorities are re-evaluated with the client\nA change request process is built into the contract — scope changes are documented, estimated, and approved before work begins\nWe maintain a living product backlog in Jira, visible to the client at all times\nMajor pivots trigger a re-discovery session — we reassess architecture, timeline, and budget impact transparently before proceeding\nSprint retrospectives surface process friction early so we adapt before issues compound\n\nThe goal is that no change ever comes as a surprise to either side."
+  },
+  {
+    "category": "Engagement & Project Management",
+    "questions": [
+      "How do you handle intellectual property ownership?",
+      "IP ownership",
+      "Source code ownership",
+      "Intellectual property"
+    ],
+    "answer": "All IP developed during the engagement belongs to you, the client — not CloudNexus. This is enforced through:\n\nA work-for-hire clause in the master service agreement (MSA)\nIP assignment agreement covering all source code, documentation, designs, and data models\nMutual NDA protecting your idea before the engagement formally starts\nThird-party license audit — we document all open-source dependencies and their licenses (MIT, Apache 2.0, etc.) to ensure no copyleft contamination in your proprietary codebase\n\nAt project handover, you receive full source code, CI/CD pipelines, cloud account access, and all documentation."
+  },
+  {
+    "category": "Engagement & Project Management",
+    "questions": [
+      "Can CloudNexus take over a project built by another vendor?",
+      "Take over project",
+      "Vendor transition",
+      "Legacy code acquisition"
+    ],
+    "answer": "Yes — this is called a code acquisition and we do it regularly. Our process:\n\nTechnical audit — full code review covering architecture quality, security vulnerabilities, test coverage, dependency health, and tech debt inventory\nRisk assessment report — we document critical issues vs. nice-to-haves with remediation estimates\nOnboarding sprint — team familiarization, environment setup, documentation catch-up (2–4 weeks)\nParallel running — if needed, we run alongside the original vendor during transition to ensure continuity\nStabilization phase — critical bug fixes and security patches before any new feature development\n\nWe've taken over legacy ERP systems, mobile apps, and SaaS platforms from other vendors without downtime."
+  },
+  {
+    "category": "Engagement & Project Management",
+    "questions": [
+      "What happens if CloudNexus misses a deadline?",
+      "Missed deadline",
+      "Quality issues",
+      "Delivery guarantee",
+      "Accountability"
+    ],
+    "answer": "Our contracts include clear accountability mechanisms:\n\nMilestone-based payments — you only pay for what's delivered and approved, not upfront lump sums\nSprint demos — every 2 weeks you see working software, so quality issues are caught early, not at final delivery\nSLA definitions — agreed acceptance criteria per deliverable with defined resolution timelines\nEscalation path — if a sprint deliverable is rejected, it enters the next sprint at no extra cost\nPost-launch warranty — we provide a defect-fix warranty period (typically 30–90 days post-launch) at no additional charge\n\nWe have a 98% client retention rate because we address issues proactively rather than waiting for escalation."
+  },
+  {
+    "category": "Engagement & Project Management",
+    "questions": [
+      "How do you approach performance optimization for real-time data?",
+      "Performance optimization",
+      "Real-time performance",
+      "High-performance systems"
+    ],
+    "answer": "Real-time performance is a multi-layer problem we address at each layer:\n\nTransport — WebSockets or Server-Sent Events (SSE) for push-based real-time updates instead of polling; gRPC for high-throughput service-to-service communication\nMessage streaming — Apache Kafka or AWS Kinesis for ingesting high-velocity event streams without data loss\nIn-memory processing — Redis Streams or Pub/Sub for sub-millisecond fanout to connected clients\nDatabase — time-series databases (TimescaleDB, InfluxDB) for sensor/metric data; write-optimized schemas with async read replicas for reporting\nEdge compute — processing data closer to the source (IoT edge nodes) to reduce latency before cloud ingestion\n\nReal example: FleetTrack processes GPS telemetry from 2000+ vehicles in real time using this stack with an average latency under 200ms end-to-end."
+  },
+  {
+    "category": "Engagement & Project Management",
+    "questions": [
+      "How does CloudNexus approach technical debt management?",
+      "Technical debt",
+      "Code quality maintenance",
+      "Refactoring"
+    ],
+    "answer": "Technical debt is inevitable — the key is keeping it visible and controlled:\n\nDebt backlog — we maintain a dedicated tech debt backlog in Jira, tagged by severity (critical, moderate, cosmetic)\n20% rule — we recommend allocating ~20% of every sprint capacity to debt reduction alongside feature work\nCode quality gates — SonarQube enforces code coverage thresholds and complexity limits in CI; PRs failing quality gates are blocked from merging\nRefactoring sprints — for long-running engagements, we schedule dedicated refactoring sprints quarterly\nArchitecture decision records (ADRs) — document why shortcuts were taken and what the plan is to address them\n\nThis keeps the codebase healthy over time and prevents the 'big rewrite' scenario that kills many products."
+  }
+]

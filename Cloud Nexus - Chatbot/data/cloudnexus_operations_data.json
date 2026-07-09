@@ -1,0 +1,239 @@
+{
+  "holiday_calendars": {
+    "2025": {
+      "title": "Holiday Calendar 2025",
+      "description": "This calendar includes both mandatory and optional holidays to help you plan your schedules effectively throughout the year.",
+      "summary": {
+        "compulsory_holidays_count": 10,
+        "optional_holidays_note": "Each employee can select 1 day from the listed options."
+      },
+      "compulsory_holidays": [],
+      "optional_holidays": [],
+      "instructions": "Each employee is allowed to choose one optional holiday based on personal preference. Please inform your respective team leads of your chosen optional holiday well in advance for approval and record-keeping purposes. We request everyone to review the calendar and plan your leaves accordingly.",
+      "note": "Specific holiday dates were not included in the source content; only the summary counts were provided."
+    },
+    "2026": {
+      "title": "Holiday Calendar 2026",
+      "description": "This calendar includes both mandatory and optional holidays to help you plan your schedules effectively throughout the year.",
+      "summary": {
+        "compulsory_holidays_count": 9,
+        "optional_holidays_note": "Each employee can select 1 day from the listed options."
+      },
+      "compulsory_holidays": [],
+      "optional_holidays": [],
+      "instructions": "Each employee is allowed to choose one optional holiday based on personal preference. Please inform your respective team leads of your chosen optional holiday well in advance for approval and record-keeping purposes. We request everyone to review the calendar and plan your leaves accordingly.",
+      "note": "Specific holiday dates were not included in the source content; only the summary counts were provided."
+    }
+  },
+
+  "shift_schedules": {
+    "schedule_set_1": {
+      "shifts": [
+        {
+          "shift_name": "Morning Shift",
+          "timing": "04:30 AM - 02:30 PM",
+          "region": "Australia"
+        },
+        {
+          "shift_name": "Day Shift",
+          "timing": "10:30 AM - 07:30 PM",
+          "region": "India, UK"
+        },
+        {
+          "shift_name": "Night Shift",
+          "timing": "05:30 PM - 02:30 AM",
+          "region": "US"
+        }
+      ]
+    },
+    "schedule_set_2": {
+      "shifts": [
+        {
+          "shift_name": "Day",
+          "timing": "10:30 AM - 07:30 PM",
+          "region": "IND"
+        },
+        {
+          "shift_name": "Evening",
+          "timing": "01:00 PM - 10:00 PM",
+          "region": "UK"
+        },
+        {
+          "shift_name": "Night",
+          "timing": "05:30 PM - 02:30 AM",
+          "region": "US"
+        }
+      ]
+    }
+  },
+
+  "team_shift_assignments": {
+    "DevOps": [
+      { "name": "Priyanshu Jain", "shift": "Night" },
+      { "name": "Ayush Aneya", "shift": "Night" },
+      { "name": "Noshaba Khan", "shift": "Day" },
+      { "name": "Saurabh Thakur", "shift": "Night" },
+      { "name": "Shreya Rathore", "shift": "Day" },
+      { "name": "Raj Singh", "shift": "Night" },
+      { "name": "Satyam Mishra", "shift": "Night" },
+      { "name": "Prateeksha Nishad", "shift": "Day" },
+      { "name": "Rishikesh Devre", "shift": "Night" },
+      { "name": "Satyam Tiwari", "shift": "Night" },
+      { "name": "Akshat Shukla", "shift": "Night" }
+    ],
+    "Data": [
+      { "name": "Shoaib Akhtar", "shift": "Day" },
+      { "name": "Prateeksha Patel", "shift": "Night" },
+      { "name": "Adiba Ahmed", "shift": "Day" },
+      { "name": "Disha Vishwakarma", "shift": "Day" },
+      { "name": "Bhumika Kori", "shift": "Day" },
+      { "name": "Arhan Mansoori", "shift": "Night" },
+      { "name": "Ritu Waghmare", "shift": "Day" },
+      { "name": "Uma Yadav", "shift": "Day" },
+      { "name": "Sherry Khosla", "shift": "Day" },
+      { "name": "Tabasum Khan", "shift": "Day" },
+      { "name": "Amit Yadav", "shift": "Night" }
+    ],
+    "Dev": [
+      { "name": "Ajay Vishwakarma", "shift": "Day" },
+      { "name": "Harsh Dwivedi", "shift": "Day" },
+      { "name": "Saurabh Patle", "shift": "Day" },
+      { "name": "Shubham Bharti", "shift": "Day" },
+      { "name": "Sahil Gupta", "shift": "Day" },
+      { "name": "Ansh Yadav", "shift": "Night" },
+      { "name": "Pratyancha Rathore", "shift": "Day" },
+      { "name": "Rudra Markan", "shift": "Night" },
+      { "name": "Aditi Sharma", "shift": "Day" },
+      { "name": "Shivansh Dwivedi", "shift": "Night" }
+    ],
+    "BDA": [
+      { "name": "Aryan Patel", "shift": "Day" },
+      { "name": "Gourav Tiwari", "shift": "Morning" },
+      { "name": "Prachi Rajput", "shift": "Day" },
+      { "name": "Kartik Choubey", "shift": "Night" },
+      { "name": "Anubhav Shah", "shift": "Day" }
+    ]
+  },
+
+  "tech_stack_by_team": {
+    "team_name": "TEAM DEV",
+    "stacks": {
+      "javascript_full_stack": {
+        "frontend": {
+          "frameworks": ["React.js (MERN stack)", "Angular (MEAN stack)"],
+          "core": ["HTML5", "CSS3", "JavaScript (ES6+)"],
+          "state_management": ["Redux", "Context API (for MERN)", "RxJS", "NgRx (for MEAN)"],
+          "styling": ["Bootstrap", "Tailwind CSS", "Material UI"],
+          "build_tools": ["Webpack", "Babel"]
+        },
+        "backend": {
+          "runtime_and_framework": ["Node.js", "Express.js"],
+          "apis": ["RESTful APIs", "GraphQL (optional)"],
+          "authentication": ["JWT", "OAuth2"],
+          "realtime": ["Socket.IO"]
+        },
+        "devops_and_tools": [
+          "Git, GitHub/GitLab/Bitbucket",
+          "Docker, Docker Compose",
+          "CI/CD tools (Jenkins, GitHub Actions, GitLab CI)",
+          "Postman, Swagger (API testing/documentation)",
+          "Nginx or PM2 for deployment"
+        ],
+        "project_management_and_tools": [
+          "Agile/Scrum methodologies",
+          "Jira, Trello, Asana",
+          "Confluence, Notion, Markdown"
+        ],
+        "testing_and_qa": [
+          "Pytest, unittest",
+          "Jest, Mocha, Cypress",
+          "Postman, Swagger, Insomnia",
+          "Black, Flake8, ESLint, Prettier"
+        ],
+        "database": [
+          "MongoDB (Mongoose ODM)",
+          "NoSQL data modeling",
+          "Redis (caching)"
+        ]
+      },
+      "python_full_stack": {
+        "frontend": {
+          "frameworks": ["React.js", "Vue.js", "Angular"],
+          "state_management": ["Redux", "Context API", "Vuex"],
+          "build_tools": ["Webpack", "Vite", "Babel"],
+          "styling": ["Bootstrap", "Tailwind CSS", "Material UI"]
+        },
+        "backend": {
+          "language": "Python 3.x",
+          "frameworks": ["Django", "Flask", "FastAPI"],
+          "orm": ["Django ORM", "SQLAlchemy"],
+          "apis": ["RESTful APIs", "OpenAPI/Swagger"],
+          "authentication": ["JWT", "OAuth2", "Django Allauth"]
+        },
+        "devops_and_tools": [
+          "Git, GitHub/GitLab/Bitbucket",
+          "Jenkins, GitHub Actions, GitLab CI/CD",
+          "Docker, Docker Compose",
+          "Nginx, Gunicorn, uWSGI",
+          "AWS (EC2, S3, RDS), Azure, or GCP"
+        ],
+        "project_management_and_tools": [
+          "Agile/Scrum methodologies",
+          "Jira, Trello, Asana",
+          "Confluence, Notion, Markdown"
+        ],
+        "testing_and_qa": [
+          "Pytest, unittest",
+          "Jest, Mocha, Cypress",
+          "Postman, Swagger, Insomnia",
+          "Black, Flake8, ESLint, Prettier"
+        ],
+        "database": [
+          "PostgreSQL, MySQL",
+          "MongoDB, Redis",
+          "Caching and Query Optimization"
+        ]
+      },
+      "java_full_stack": {
+        "frontend": {
+          "frameworks": ["React.js", "Vue.js", "Angular"],
+          "state_management": ["Redux", "Context API", "Vuex"],
+          "build_tools": ["Webpack", "Vite", "Babel"],
+          "styling": ["Bootstrap", "Tailwind CSS", "Material UI"]
+        },
+        "backend": {
+          "language": "Java (8+ or 11+)",
+          "frameworks": ["Spring Boot", "Spring MVC", "Spring Data JPA"],
+          "apis": ["RESTful Web Services"],
+          "orm": ["Hibernate/JPA"],
+          "architecture": ["Microservices architecture"],
+          "build_tools": ["Maven", "Gradle"],
+          "testing": ["JUnit", "Mockito"]
+        },
+        "devops_and_tools": [
+          "Git, GitHub/GitLab/Bitbucket",
+          "Jenkins, GitHub Actions, GitLab CI/CD",
+          "Docker, Docker Compose",
+          "Nginx, Gunicorn, uWSGI",
+          "AWS (EC2, S3, RDS), Azure, or GCP"
+        ],
+        "project_management_and_tools": [
+          "Agile/Scrum methodologies",
+          "Jira, Trello, Asana",
+          "Confluence, Notion, Markdown"
+        ],
+        "testing_and_qa": [
+          "Pytest, unittest",
+          "Jest, Mocha, Cypress",
+          "Postman, Swagger, Insomnia",
+          "Black, Flake8, ESLint, Prettier"
+        ],
+        "database": [
+          "PostgreSQL, MySQL",
+          "MongoDB, Redis",
+          "Caching and Query Optimization"
+        ]
+      }
+    }
+  }
+}

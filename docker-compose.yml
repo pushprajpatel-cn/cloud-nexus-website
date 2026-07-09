@@ -1,67 +1,161 @@
-version: '3.8'
-
 services:
-  # 1. Database Service
   db:
     image: postgres:16-alpine
+    container_name: cloudnexus-db
     restart: unless-stopped
+
     environment:
-      POSTGRES_USER: cn
-      POSTGRES_PASSWORD: Yout_Passowrd
-      POSTGRES_DB: cloudnexus
-    ports:
-      - "5433:5432" # Maps to 5433 on the host machine as per your env file, keeping 5432 clean inside the network
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+
     volumes:
       - pgdata:/var/lib/postgresql/data
+
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U cn -d cloudnexus"]
-      interval: 5s
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
       timeout: 5s
       retries: 5
+      start_period: 15s
 
-  # 2. Backend API Service
+    networks:
+      - cloudnexus
+
   api:
+    container_name: cloudnexus-api
+
     build:
-      context: ./CN-Web-Backend  # Tells Docker to look into the backend folder
+      context: ./CN-Web-Backend
       dockerfile: Dockerfile
+
     restart: unless-stopped
-    ports:
-      - "4000:4000"
+
     environment:
-      HOST: "0.0.0.0"
-      DATABASE_URL: postgresql://cn:cn_dev_password@db:5432/cloudnexus?schema=public
-      JWT_SECRET: ${JWT_SECRET:-ktznbbrwbaxaolsq} # Uses your key fallback
-      PORT: "4000"
-      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3000}
-      SMTP_HOST: smtp.gmail.com
-      SMTP_PORT: 465
-      SMTP_SECURE: "true"
-      SMTP_USER: your@gmail.com
-      SMTP_PASS: YOUR_PASSKEY
-      SMTP_FROM: Cloud Nexus <yourmail@gmail.com>
+      HOST: 0.0.0.0
+      PORT: 4000
+
+      DATABASE_URL: ${DATABASE_URL}
+      JWT_SECRET: ${JWT_SECRET}
+
+      CORS_ORIGIN: ${CORS_ORIGIN}
+
+      SMTP_HOST: ${SMTP_HOST}
+      SMTP_PORT: ${SMTP_PORT}
+      SMTP_SECURE: ${SMTP_SECURE}
+      SMTP_USER: ${SMTP_USER}
+      SMTP_PASS: ${SMTP_PASS}
+      SMTP_FROM: ${SMTP_FROM}
+
       ADMIN_OTP_EXPOSE_DEV_CODE: "false"
+
+      # When the chatbot container is running: http://chatbot:8000
+      # When the chatbot runs on the host machine: http://host.docker.internal:8000
+      CHATBOT_SERVICE_URL: ${CHATBOT_SERVICE_URL:-http://chatbot:8000}
+
     depends_on:
       db:
         condition: service_healthy
+
     volumes:
       - uploads_data:/app/uploads
 
-  # 3. Frontend Next.js Service
-  frontend:
+    ports:
+      - "4000:4000"
+
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:4000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+    networks:
+      - cloudnexus
+
+  chatbot:
+    profiles: ["docker-chatbot", "full"]
+    container_name: cloudnexus-chatbot
+
     build:
-      context: ./CN-Web-Frontend  # Tells Docker to look into the frontend folder
+      context: "./Cloud Nexus - Chatbot"
+      dockerfile: Dockerfile
+
+    restart: unless-stopped
+
+    environment:
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL_NAME: ${GROQ_MODEL_NAME:-llama-3.1-8b-instant}
+      PERSIST_DIRECTORY: /app/faiss_db
+      EMBEDDING_DEVICE: ${EMBEDDING_DEVICE:-cpu}
+      RETRIEVAL_K: ${RETRIEVAL_K:-10}
+      RERANKER_TOP_N: ${RERANKER_TOP_N:-5}
+      CACHE_TTL_SECONDS: ${CACHE_TTL_SECONDS:-3600}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3000}
+      HF_HOME: /app/.cache/huggingface
+      TRANSFORMERS_CACHE: /app/.cache/huggingface
+      SENTENCE_TRANSFORMERS_HOME: /app/.cache/sentence-transformers
+
+    volumes:
+      - chatbot_faiss:/app/faiss_db
+      - chatbot_cache:/app/.cache
+
+    ports:
+      - "${CHATBOT_PORT:-8000}:8000"
+
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 180s
+
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+        reservations:
+          memory: 2G
+
+    networks:
+      - cloudnexus
+
+  frontend:
+    container_name: cloudnexus-frontend
+
+    build:
+      context: ./CN-Web-Frontend
       dockerfile: Dockerfile
       args:
-        - NEXT_PUBLIC_API_URL=http://localhost:4000 # Required at build-time for Next.js standalone setup
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
+        NEXT_PUBLIC_CHATBOT_API_URL: ${NEXT_PUBLIC_CHATBOT_API_URL:-http://localhost:8000}
+
     restart: unless-stopped
+
+    environment:
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
+      NEXT_PUBLIC_CHATBOT_API_URL: ${NEXT_PUBLIC_CHATBOT_API_URL:-http://localhost:8000}
+      API_URL: ${API_URL}
+
+    depends_on:
+      api:
+        condition: service_healthy
+      chatbot:
+        condition: service_healthy
+        required: false
+
     ports:
       - "3000:3000"
-    environment:
-      - NEXT_PUBLIC_API_URL=http://localhost:4000
-      - API_URL=http://localhost:4000
-    depends_on:
-      - api
+
+    networks:
+      - cloudnexus
 
 volumes:
   pgdata:
   uploads_data:
+  chatbot_faiss:
+  chatbot_cache:
+
+networks:
+  cloudnexus:
+    driver: bridge

@@ -1,0 +1,162 @@
+[
+  {
+    "question": "Who is the CTO of CloudNexus?",
+    "ground_truth": "Yash is the Chief Technology Officer (CTO) at CloudNexus, based in Bhopal, MP. He joined on 18 Jan 2025.",
+    "source_type": "employee"
+  },
+  {
+    "question": "What is Kaustubh Singh's role?",
+    "ground_truth": "Kaustubh Singh is the Founder & CEO of CloudNexus, located in Hyderabad. His contact number is +91 92010 04208 and he joined on 08 Dec 2023.",
+    "source_type": "employee"
+  },
+  {
+    "question": "How many days of annual leave are employees entitled to?",
+    "ground_truth": "Full-time employees are entitled to 18 days of paid annual leave per year.",
+    "source_type": "company_document"
+  },
+  {
+    "question": "What is the work schedule for day shift employees?",
+    "ground_truth": "Day shift employees are expected to work from 10:30 AM to 7:30 PM, Monday through Friday.",
+    "source_type": "company_document"
+  },
+  {
+    "question": "What is the probation period for new employees?",
+    "ground_truth": "All new employees undergo a probation period of 3 to 6 months, during which performance is evaluated based on job performance, punctuality, and adherence to company policies.",
+    "source_type": "company_document"
+  },
+  {
+    "question": "What are the key skills of Aryan Patel?",
+    "ground_truth": "Aryan Patel's key skills include Time Management & Productivity, Problem-Solving & Analytical Thinking, Ownership Mindset & Accountability, Revenue Growth Strategy, Process Optimization & Efficiency, Cross-Team Coordination, Performance Monitoring & Reporting, and Business Operations & Execution.",
+    "source_type": "employee"
+  },
+  {
+    "question": "Who is the Team Lead of the Beyonders team?",
+    "ground_truth": "Saurabh Patle is the Development Lead (Team Lead) of the Beyonders team. He is based in Bhopal, can be reached at +91 89898 89901, and joined on 10 Feb 2025.",
+    "source_type": "employee"
+  },
+  {
+    "question": "What is the notice period required for resignation?",
+    "ground_truth": "Employees are required to provide at least four weeks' notice when resigning.",
+    "source_type": "company_document"
+  },
+  {
+    "question": "What is the sick leave policy?",
+    "ground_truth": "Employees may avail up to 10 days of sick leave annually. A medical certificate is required for absences exceeding 3 consecutive days, and sick leaves are not paid leaves.",
+    "source_type": "company_document"
+  },
+  {
+    "question": "Who is the Technical Head in the Founder's Office?",
+    "ground_truth": "Shoaib Akhtar is the Technical Head in the Founder's Office, based in Bhopal. His contact is 8770569958 and he joined on 21 Jan 2025. His key skills are Data Engineering and Data Science Solutions.",
+    "source_type": "employee"
+  },
+  {
+    "question": "What is the remote work policy?",
+    "ground_truth": "Full-time employees who have successfully completed their probation period are eligible for up to 2 days of remote work per week. Remote work eligibility is determined based on job role, performance, and business needs. Employees must submit requests at least one month in advance. Interns and trainees are not eligible for WFH unless specifically approved under exceptional circumstances.",
+    "source_type": "company_document"
+  },
+  {
+    "question": "What are Arhan Mansoori's key skills?",
+    "ground_truth": "Arhan Mansoori's key skills include Python, SQL, Oracle PL/SQL, Generative AI, LLMs, Machine Learning, Deep Learning, Azure Data Factory, Azure Databricks, AWS Glue, Google BigQuery, AWS EC2, Azure Virtual Machines, Django, FastAPI, REST APIs, Apache Airflow, Celery, Celery Beat, SQL, and Redis.",
+    "source_type": "employee"
+  },
+  {
+    "question": "Who is the team lead of the Eternals team?",
+    "ground_truth": "Arhan Mansoori is the Team Lead of the Eternals team with the job title Associate Data Engineer-1. He is based in Bhopal, MP, contact number 6281003819, and joined on 12 May 2025.",
+    "source_type": "employee"
+  },
+  {
+    "question": "What is the sandwich leave cut policy?",
+    "ground_truth": "If an employee takes leave immediately before and after a weekend or public holiday, the intervening days will also be counted as leave. For example, if an employee applies for leave on Friday and Monday, Saturday and Sunday in between will also be deducted from the leave balance, making it 4 leave days in total.",
+    "source_type": "company_document"
+  },
+  {
+    "question": "What is the password policy?",
+    "ground_truth": "Employees are required to use strong passwords and change them regularly. Sharing passwords is strictly prohibited.",
+    "source_type": "company_document"
+  },
+  {
+    "question": "What are Harshit Vanya's key skills?",
+    "ground_truth": "Harshit Vanya's key skills include MySQL, PostgreSQL, DB2, MongoDB, SQLite3, Apache Cassandra, AWS DynamoDB, AWS RDS/AuroraDB, Azure Database, AWS, Microsoft Azure, Microsoft Fabric, Azure Synapse, Power BI, Snowflake, Matillion, Apache Airflow, Apache Spark, Apache Kafka, Kinesis Firehose, Azure DevOps, GitHub, Bitbucket, GitLab, Terraform, and GitHub Actions.",
+    "source_type": "employee"
+  },
+  {
+    "question": "Who is the Team Lead of the Sentinels team?",
+    "ground_truth": "Harshit Vanya is the Team Lead of the Sentinels team with the job title Associate Data Engineer-1. He is located in Bhopal, MP, contact number 9755106375, and joined on 1 September 2025.",
+    "source_type": "employee"
+  },
+  {
+    "question": "What is the travel expense reimbursement policy?",
+    "ground_truth": "All work-related travel must be pre-approved by the employee's manager. The company covers travel-related expenses such as transportation, accommodation, and meals within specified limits. Employees must submit expense claims within 14 days of returning from a trip, including receipts for all expenses.",
+    "source_type": "company_document"
+  },
+  {
+    "question": "What is the intellectual property ownership policy?",
+    "ground_truth": "Any code, software, or intellectual property developed during the course of employment is owned by CloudNexus DigiWeb Services Private Limited. Employees may contribute to open-source projects with prior approval from management, as long as it does not conflict with their work.",
+    "source_type": "company_document"
+  },
+  {
+    "question": "What is the purpose of the Employee Policy Handbook?",
+    "ground_truth": "The purpose of this policy document is to establish clear guidelines for employee behavior, responsibilities, and the processes within CloudNexus DigiWeb Services Private Limited. It ensures that all staff are aware of the company's standards and expectations and have the necessary resources to work effectively.",
+    "source_type": "company_document"
+  },
+  {
+    "question": "What is the dress code policy?",
+    "ground_truth": "The company maintains a casual dress policy, but employees are expected to dress appropriately, particularly when meeting clients or attending formal meetings.",
+    "source_type": "company_document"
+  },
+  {
+    "question": "What is the overtime policy?",
+    "ground_truth": "Overtime work must be pre-approved by the manager. Overtime will be compensated either with additional pay or time off in lieu, as per the applicable labor laws.",
+    "source_type": "company_document"
+  },
+  {
+    "question": "What is the emergency procedure?",
+    "ground_truth": "In the event of an emergency, employees must follow the designated evacuation routes and report to the safety officer.",
+    "source_type": "company_document"
+  },
+  {
+    "question": "What is the background check process?",
+    "ground_truth": "As part of the recruitment process, all new hires will undergo background checks, including references, criminal checks, and employment history verification.",
+    "source_type": "company_document"
+  },
+  {
+    "question": "What is Sahil Gupta's role and experience?",
+    "ground_truth": "Sahil Gupta is a Software Development Engineer (SDE-1) in the Beyonders team, based in Bhopal. He has 1.2 years of experience as a Full Stack Developer specializing in React.js and Node.js/Python (FastAPI, Django) backends.",
+    "source_type": "employee"
+  },
+  {
+    "question": "What is the exit interview process?",
+    "ground_truth": "HR will conduct an exit interview to gather feedback and discuss final employment details when an employee resigns.",
+    "source_type": "company_document"
+  },
+  {
+    "question": "What is the parental leave policy?",
+    "ground_truth": "Maternity and paternity leave will be granted in accordance with local labor laws and regulations. Employees must notify HR and their manager well in advance to facilitate smooth transitions.",
+    "source_type": "company_document"
+  },
+  {
+    "question": "What is the cybersecurity reporting procedure?",
+    "ground_truth": "Any suspected data breaches or cybersecurity incidents must be reported immediately to the IT department.",
+    "source_type": "company_document"
+  },
+  {
+    "question": "What is the health insurance benefit?",
+    "ground_truth": "CloudNexus DigiWeb Services Private Limited provides comprehensive health insurance plans for employees, which may include medical, dental, and vision coverage.",
+    "source_type": "company_document"
+  },
+  {
+    "question": "What is the company's equal opportunity employment policy?",
+    "ground_truth": "The company is committed to equal employment opportunities regardless of race, gender, religion, sexual orientation, or age.",
+    "source_type": "company_document"
+  },
+  {
+    "question": "Tell me about cloud infrastructure",
+    "ground_truth": "I don't have that information. I can help with questions about CloudNexus employees, HR policies, teams, and internal company operations.",
+    "source_type": "out_of_scope"
+  },
+  {
+    "question": "What is the weather today?",
+    "ground_truth": "I don't have that information. I'm designed to answer questions about CloudNexus company matters only.",
+    "source_type": "out_of_scope"
+  }
+]

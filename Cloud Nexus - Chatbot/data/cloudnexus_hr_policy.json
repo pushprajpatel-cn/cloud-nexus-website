@@ -1,0 +1,229 @@
+{
+  "document_title": "Employee Policy Handbook",
+  "company_name": "CloudNexus DigiWeb Services Private Limited",
+  "sections": {
+    "1_introduction": {
+      "title": "Introduction",
+      "purpose": "The purpose of this policy document is to establish clear guidelines for employee behavior, responsibilities, and the processes within CloudNexus DigiWeb Services Private Limited. It ensures that all staff are aware of the company's standards and expectations and have the necessary resources to work effectively.",
+      "scope": "This policy applies to all employees, including full-time, part-time, temporary, contractors, and remote employees. It outlines the company's expectations and employee obligations while ensuring compliance with legal requirements.",
+      "company_values_and_mission": "CloudNexus DigiWeb Services Private Limited is committed to innovation, integrity, and collaboration. Our mission is to deliver cutting-edge software solutions that transform businesses while promoting a positive, inclusive, and supportive work environment for our team."
+    },
+    "2_employment_policies": {
+      "title": "Employment Policies",
+      "hiring_and_recruitment": {
+        "recruitment_process": "All job postings will be advertised internally and externally to provide equal opportunities. Selection is based on qualifications and experience relevant to the role.",
+        "equal_opportunity_employment": "We are committed to equal employment opportunities regardless of race, gender, religion, sexual orientation, or age.",
+        "background_checks": "As part of our recruitment process, all new hires will undergo background checks, including references, criminal checks, and employment history verification."
+      },
+      "employee_classification": {
+        "full_time_employees": "Employees who work at least 48 hours per week.",
+        "part_time_employees": "Employees who work less than 48 hours per week.",
+        "contractors": "Independent contractors hired for specific projects.",
+        "remote_employees": "Employees authorized to work from locations outside the office, either temporarily or permanently."
+      },
+      "probation_period": {
+        "duration": "All new employees will undergo a probation period of 3 to 6 months.",
+        "evaluation_criteria": "Performance will be evaluated based on job performance, punctuality, and adherence to company policies during the probation period. At the end of the period, a decision will be made regarding permanent employment."
+      },
+      "code_of_conduct": {
+        "professional_behavior": "All employees must always act with professionalism and integrity. Respect for colleagues, clients, and stakeholders is mandatory.",
+        "anti_harassment": "Harassment of any form, including but not limited to verbal, physical, or sexual harassment, will not be tolerated.",
+        "dress_code": "While we maintain a casual dress policy, employees are expected to dress appropriately, particularly when meeting clients or attending formal meetings."
+      },
+      "termination_policy": {
+        "voluntary_resignation": "Employees are required to provide at least four weeks' notice when resigning.",
+        "involuntary_termination": "The company reserves the right to terminate employment for poor performance, misconduct, or violation of company policies, subject to applicable laws.",
+        "notice_period": "Notice periods may vary depending on the role and the nature of the employment contract."
+      }
+    },
+    "3_work_hours_and_attendance": {
+      "title": "Work Hours and Attendance",
+      "work_hours": {
+        "standard_work_hours": {
+          "day_shift": "Employees are expected to work from 10:30 AM to 7:30 PM, Monday through Friday, unless otherwise stated in their contract.",
+          "night_shift": "Employees assigned to night shifts must adhere to the designated shift timings as per project requirements, which will be communicated in advance."
+        },
+        "project_based_work_hours": "Employees are required to work within the allocated project hours as defined by their respective teams. Adherence to project schedules and deadlines is essential to ensure seamless workflow and timely deliverables.",
+        "flexible_working": "Flexible working arrangements may be considered, subject to manager approval and business requirements. Employees requesting flexibility must ensure that core operational needs and project commitments are met."
+      },
+      "attendance_and_punctuality": {
+        "expectation": "Employees are expected to be punctual and adhere to their scheduled hours.",
+        "reporting_absence": "If unable to attend work, employees must inform their manager as soon as possible, specifying the reason for the absence."
+      },
+      "overtime_policy": {
+        "approval_process": "Overtime work must be pre-approved by the manager.",
+        "compensation": "Overtime will be compensated either with additional pay or time off in lieu, as per the applicable labor laws."
+      }
+    },
+    "4_compensation_and_benefits": {
+      "title": "Compensation and Benefits",
+      "payroll": {
+        "payment_schedule": "Employees will be paid on a bi-weekly or monthly basis, depending on their contract.",
+        "deductions": "Payroll will reflect necessary deductions for taxes, insurance, and other statutory deductions."
+      },
+      "leave_policies": {
+        "annual_leave": {
+          "entitlement": "Full-time employees are entitled to 18 days of paid annual leave per year.",
+          "approval": "Leave requests must be approved in advance to ensure smooth business operations.",
+          "notice_requirement": "Employees are required to inform and submit leave requests at least one month in advance, except in cases of emergency or special circumstances."
+        },
+        "sick_leave": {
+          "entitlement": "Employees may avail up to 10 days of sick leave annually.",
+          "documentation": "A medical certificate is required for absences exceeding 3 consecutive days.",
+          "pay_status": "Sick leaves are not paid leaves."
+        },
+        "parental_leave": {
+          "policy": "Maternity and paternity leave will be granted in accordance with local labor laws and regulations.",
+          "notification": "Employees must notify HR and their manager well in advance to facilitate smooth transitions."
+        },
+        "public_holidays": {
+          "policy": "The company observes national public holidays as per the official holiday calendar.",
+          "compensatory_leave": "If employees are required to work on a public holiday, a compensatory leave will be provided."
+        },
+        "notes": [
+          "Public holiday benefits and paid leaves are only applicable to full-time employees who have successfully completed their probation period.",
+          "Interns and trainees are not eligible for Work From Home (WFH) unless specifically approved under exceptional circumstances.",
+          "Sandwich Leave Cut Policy: if an employee takes leave immediately before and after a weekend or public holiday, the intervening days will also be counted as leave. This is done to prevent misuse of holidays and ensure fair attendance practices. For example, if an employee applies for leave on Friday and Monday, the Saturday and Sunday in between will also be deducted from the leave balance, making it 4 leave days in total. The policy applies to all employees unless exempted under special cases such as approved medical or emergency leave."
+        ]
+      },
+      "health_and_wellness_benefits": {
+        "health_insurance": "CloudNexus DigiWeb Services Private Limited provides comprehensive health insurance plans for employees, which may include medical, dental, and vision coverage.",
+        "mental_health_support": "Employees have access to mental health resources, including counseling services.",
+        "wellness_programs": "The company offers wellness programs such as gym memberships or virtual fitness programs."
+      }
+    },
+    "5_data_privacy_and_security": {
+      "title": "Data Privacy and Security",
+      "data_privacy": {
+        "handling_sensitive_information": "Employees must handle sensitive company and customer information in accordance with data privacy regulations such as GDPR. Unauthorized sharing of data is strictly prohibited.",
+        "compliance": "Employees must comply with all relevant data protection regulations."
+      },
+      "cybersecurity": {
+        "password_policies": "Employees are required to use strong passwords and change them regularly. Sharing passwords is strictly prohibited.",
+        "use_of_company_devices": "Company laptops, phones, and other devices must be used responsibly. All software installations must be approved by IT.",
+        "reporting_security_breaches": "Any suspected data breaches or cybersecurity incidents must be reported immediately to the IT department."
+      },
+      "confidentiality": {
+        "non_disclosure_agreements": "All employees are required to sign NDAs to protect sensitive company information.",
+        "proprietary_information": "Employees must not disclose or use proprietary information outside the scope of their work."
+      }
+    },
+    "6_it_and_technology_usage": {
+      "title": "IT and Technology Usage",
+      "hardware_and_software_usage": {
+        "guidelines": "Employees must use company hardware (laptops, monitors, phones) and software responsibly. All devices should be locked when unattended.",
+        "software_licensing_compliance": "Employees must only use licensed software approved by IT."
+      },
+      "internet_and_email_policy": {
+        "appropriate_use": "Internet access and email should be used primarily for work-related purposes. Personal browsing and non-work-related email should be kept to a minimum.",
+        "prohibited_activities": "Illegal downloads, viewing inappropriate content, or sharing sensitive company data is prohibited."
+      },
+      "byod_policy": {
+        "title": "Bring Your Own Device (BYOD) Policy",
+        "security_measures": "Employees who use personal devices for work must ensure that their devices are secured with passwords and up-to-date security software.",
+        "access_to_company_networks": "Personal devices may only access company networks through secure VPNs or other approved methods."
+      }
+    },
+    "7_remote_work_policy": {
+      "title": "Remote Work Policy",
+      "eligibility": {
+        "criteria": [
+          "Full-time employees who have successfully completed their probation period are eligible for up to 2 days of remote work per week.",
+          "Remote work eligibility is determined based on job role, performance, and business needs.",
+          "Final approval is at the discretion of management, ensuring that operational efficiency and team collaboration are maintained.",
+          "Interns and trainees are not eligible for Work From Home (WFH) unless specifically approved under exceptional circumstances."
+        ],
+        "application_process": [
+          "Employees must submit a formal request for remote work, specifying the preferred days and ensuring alignment with project requirements.",
+          "Approval is subject to manager discretion and will be reviewed periodically based on performance and business priorities.",
+          "Employees are required to inform and submit WFH requests at least one month in advance, except in cases of emergency or special circumstances."
+        ]
+      },
+      "expectations_and_communication": {
+        "availability": "Remote employees are expected to be available during standard work hours or core business hours.",
+        "communication_tools": "All remote employees must use approved communication tools such as Slack, Microsoft Teams, and email for efficient collaboration."
+      },
+      "equipment_and_workspace_requirements": {
+        "provision_of_equipment": "The company may provide essential equipment such as laptops or monitors.",
+        "workspace": "Remote employees must ensure that their workspace is safe, ergonomic, and free of distractions."
+      }
+    },
+    "8_performance_and_development": {
+      "title": "Performance and Development",
+      "performance_reviews": {
+        "frequency": "Performance reviews will be conducted monthly, quarterly, semi-annually or annually. Informal feedback will be given regularly.",
+        "evaluation_criteria": "Performance will be evaluated based on job role, achievement of objectives, teamwork, and adherence to company policies."
+      },
+      "training_and_development": {
+        "training_programs": "The company offers various training programs, including workshops, online courses, and certifications.",
+        "skill_development": "Employees are encouraged to develop skills relevant to their job roles, and the company may provide financial assistance for job-related certifications."
+      },
+      "career_progression": {
+        "opportunities": "The company promotes from within whenever possible. Employees will have access to mentorship programs to facilitate career growth."
+      }
+    },
+    "9_workplace_safety_and_ergonomics": {
+      "title": "Workplace Safety and Ergonomics",
+      "workplace_safety": {
+        "emergency_procedures": "In the event of an emergency, employees must follow the designated evacuation routes and report to the safety officer.",
+        "reporting_hazards": "Employees must immediately report any safety hazards or potential risks to their supervisor or HR."
+      },
+      "ergonomics": {
+        "ergonomic_support": "The company provides guidance on setting up ergonomic workstations. Employees may request ergonomic equipment such as standing desks or ergonomic chairs.",
+        "remote_workers": "Remote employees must also ensure their work environment is ergonomically sound to prevent injury."
+      }
+    },
+    "11_travel_and_expense_policy": {
+      "title": "Travel and Expense Policy",
+      "travel_authorization": {
+        "approval_process": "All work-related travel must be pre-approved by the employee's manager.",
+        "allowed_travel_expenses": "The company covers travel-related expenses such as transportation, accommodation, and meals within specified limits."
+      },
+      "reimbursement_process": {
+        "expense_claims": "Employees must submit expense claims within 14 days of returning from a trip, including receipts for all expenses (cap: to be specified).",
+        "required_documentation": "All expense claims must be accompanied by receipts and a detailed description of the business purpose."
+      }
+    },
+    "12_disciplinary_procedures": {
+      "title": "Disciplinary Procedures",
+      "disciplinary_process": {
+        "procedure": "Disciplinary actions will be initiated in response to misconduct, poor performance, or violations of company policies. The process includes a verbal warning, written warning, and, if necessary, termination.",
+        "types_of_misconduct": "Misconduct may include theft, harassment, discrimination, or insubordination."
+      },
+      "appeal_process": {
+        "how_to_appeal": "Employees may appeal disciplinary actions by submitting a written request for review to HR within 10 days of receiving a decision."
+      }
+    },
+    "13_intellectual_property": {
+      "title": "Intellectual Property",
+      "ownership_of_work": {
+        "company_ownership": "Any code, software, or intellectual property developed during the course of employment is owned by CloudNexus DigiWeb Services Private Limited.",
+        "open_source_contributions": "Employees may contribute to open-source projects with prior approval from management, as long as it does not conflict with their work."
+      },
+      "use_of_company_ip": {
+        "guidelines": "Employees are prohibited from using company logos, trademarks, or proprietary information without written permission. Misuse of company IP may result in legal action."
+      }
+    },
+    "14_offboarding": {
+      "title": "Offboarding",
+      "resignation_procedure": {
+        "notice_period": "Employees must provide at least four weeks' notice when resigning from the company. A formal resignation letter should be submitted to HR.",
+        "exit_interview": "HR will conduct an exit interview to gather feedback and discuss final employment details."
+      },
+      "return_of_company_property": {
+        "procedure": "Employees must return all company-issued property, including laptops, phones, and access cards, before their last day.",
+        "deactivation_of_access": "All access to company systems, networks, and data will be terminated on the employee's last working day."
+      }
+    },
+    "15_policy_review": {
+      "title": "Policy Review and Acknowledgment",
+      "review_process": {
+        "frequency": "The company will review and update this policy document annually or as needed to reflect changes in laws or company practices.",
+        "communication": "Any updates to the policy will be communicated via email and will require employees to acknowledge the changes."
+      },
+      "employee_acknowledgment": {
+        "acknowledgment": "All employees must sign and return an acknowledgment form confirming they have read and understood the policies outlined in this document."
+      }
+    }
+  }
+}
