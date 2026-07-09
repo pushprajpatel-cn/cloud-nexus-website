@@ -37,7 +37,6 @@ app.py
 scripts/validate_*.py
 scripts/init_data.py
 scripts/rebuild_index.py
-scripts/export_reranker_onnx.py
 
 # Streamlit (not used in Docker production)
 .streamlit

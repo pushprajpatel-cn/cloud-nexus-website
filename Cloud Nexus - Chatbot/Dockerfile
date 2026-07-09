@@ -39,6 +39,7 @@ ENV PYTHONUNBUFFERED=1 \
     VIRTUAL_ENV=/opt/venv \
     PATH="/opt/venv/bin:${PATH}" \
     PERSIST_DIRECTORY=/app/faiss_db \
+    LOOKUP_INDEX_PATH=/app/faiss_db \
     HF_HOME=/app/.cache/huggingface \
     TRANSFORMERS_CACHE=/app/.cache/huggingface \
     SENTENCE_TRANSFORMERS_HOME=/app/.cache/sentence-transformers \
@@ -77,7 +78,7 @@ USER app
 EXPOSE 8000
 
 # Warmup loads ML models during lifespan; allow generous start period
-HEALTHCHECK --interval=30s --timeout=10s --start-period=180s --retries=5 \
+HEALTHCHECK --interval=30s --timeout=10s --start-period=120s --retries=5 \
   CMD curl -fsS "http://127.0.0.1:${PORT}/health" || exit 1
 
 ENTRYPOINT ["docker-entrypoint.sh"]

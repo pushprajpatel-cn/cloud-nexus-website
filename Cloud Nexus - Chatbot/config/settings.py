@@ -18,6 +18,9 @@ GROQ_MODEL_NAME = os.getenv("GROQ_MODEL_NAME", "llama-3.1-8b-instant")
 
 # Vector DB Configuration
 PERSIST_DIRECTORY = os.getenv("PERSIST_DIRECTORY", str(BASE_DIR / "faiss_db"))
+# Pre-built lookup index path (FAISS + documents.pkl + bm25_index.pkl).
+# Defaults to PERSIST_DIRECTORY; set separately to mount a read-only index volume.
+LOOKUP_INDEX_PATH = os.getenv("LOOKUP_INDEX_PATH", PERSIST_DIRECTORY)
 EMBEDDING_MODEL_NAME = os.getenv("EMBEDDING_MODEL_NAME", "BAAI/bge-small-en-v1.5")
 
 # Application Settings
@@ -25,12 +28,20 @@ DATA_DIR = BASE_DIR / "data"
 os.makedirs(DATA_DIR, exist_ok=True)
 os.makedirs(PERSIST_DIRECTORY, exist_ok=True)
 
-# Reranker settings
-RERANKER_MODEL: str = "BAAI/bge-reranker-base"
-RERANKER_TOP_N: int = int(os.getenv("RERANKER_TOP_N", "5"))
-RETRIEVAL_K: int = int(os.getenv("RETRIEVAL_K", "10"))  # candidates before reranking
-RERANKER_MAX_LENGTH: int = int(os.getenv("RERANKER_MAX_LENGTH", "256"))
-FILTER_OVERFETCH_MULTIPLIER: int = int(os.getenv("FILTER_OVERFETCH_MULTIPLIER", "3"))
+# Retrieval settings (hybrid FAISS + BM25 with RRF fusion — no cross-encoder reranker)
+RETRIEVAL_TOP_N: int = int(os.getenv("RETRIEVAL_TOP_N", os.getenv("RETRIEVAL_K", "5")))
+RETRIEVAL_CANDIDATES: int = int(os.getenv("RETRIEVAL_CANDIDATES", "15"))
+FILTER_OVERFETCH_MULTIPLIER: int = int(os.getenv("FILTER_OVERFETCH_MULTIPLIER", "2"))
+
+# Retrieval result cache (in-memory, keyed by query embedding)
+RETRIEVAL_CACHE_TTL_SECONDS: int = int(os.getenv("RETRIEVAL_CACHE_TTL_SECONDS", "1800"))
+RETRIEVAL_CACHE_MAX_ENTRIES: int = int(os.getenv("RETRIEVAL_CACHE_MAX_ENTRIES", "200"))
+
+# Skip LLM router for ambiguous queries (default to company_query in a company chatbot)
+ROUTER_SKIP_LLM: bool = os.getenv("ROUTER_SKIP_LLM", "true").lower() in ("1", "true", "yes")
+
+# Direct lookup: answer simple person/team queries without LLM (zero-latency path)
+DIRECT_LOOKUP_ENABLED: bool = os.getenv("DIRECT_LOOKUP_ENABLED", "true").lower() in ("1", "true", "yes")
 
 # Cache settings
 CACHE_TTL_SECONDS: int = int(os.getenv("CACHE_TTL_SECONDS", "3600"))
@@ -70,7 +81,9 @@ def validate_config():
 
 __all__ = [
     "get_llm", "validate_config", "BASE_DIR", "GROQ_API_KEY", "GROQ_MODEL_NAME",
-    "PERSIST_DIRECTORY", "EMBEDDING_MODEL_NAME", "DATA_DIR", "BACKEND_URL", "CORS_ORIGINS",
+    "PERSIST_DIRECTORY", "LOOKUP_INDEX_PATH", "EMBEDDING_MODEL_NAME", "DATA_DIR", "BACKEND_URL", "CORS_ORIGINS",
     "CACHE_TTL_SECONDS", "SEMANTIC_SIMILARITY_THRESHOLD", "EMBEDDING_DEVICE",
-    "RERANKER_MAX_LENGTH", "FILTER_OVERFETCH_MULTIPLIER",
+    "FILTER_OVERFETCH_MULTIPLIER", "RETRIEVAL_TOP_N", "RETRIEVAL_CANDIDATES",
+    "RETRIEVAL_CACHE_TTL_SECONDS", "RETRIEVAL_CACHE_MAX_ENTRIES", "ROUTER_SKIP_LLM",
+    "DIRECT_LOOKUP_ENABLED",
 ]

@@ -8,8 +8,10 @@ from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, System
 from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_exponential
 
 from config.settings import get_llm
+from agents.conversation import classify_conversation, is_conversational
 from agents.router import QueryType
 from agents.state import AgentState
+from agents.instant_responses import try_instant_response
 
 
 logger = logging.getLogger(__name__)
@@ -43,30 +45,11 @@ except ImportError:  # pragma: no cover - defensive fallback
 
 
 # --------------------------------------------------------------------------- #
-# Lightweight social/meta detection
+# Lightweight social/meta detection (delegates to agents.conversation)
 # --------------------------------------------------------------------------- #
-# The router currently only outputs company_query / out_of_scope. Greetings,
-# thanks, and "who are you" questions technically fall under out_of_scope,
-# but refusing them outright reads as robotic rather than "conversational and
-# professional." This regex catches the common cases so they get a warm,
-# on-brand reply instead of a refusal. It intentionally stays narrow so real
-# off-topic questions (weather, coding help, trivia) still get refused.
-_SOCIAL_PATTERN = re.compile(
-    r"^\s*("
-    r"hi|hello|hey|hiya|yo|"
-    r"good\s?(morning|afternoon|evening|night)|"
-    r"thanks|thank you|thx|ty|"
-    r"ok|okay|cool|got it|sounds good|"
-    r"bye|goodbye|see (you|ya)|"
-    r"who are you|what are you|what('| i)?s your name|"
-    r"what can you (do|help with)|how (can|do) you help"
-    r")\b",
-    re.IGNORECASE,
-)
-
 
 def _is_social(text: str) -> bool:
-    return bool(_SOCIAL_PATTERN.match(text.strip()))
+    return is_conversational(text)
 
 
 # --------------------------------------------------------------------------- #
@@ -198,6 +181,8 @@ def _context_char_budget(query: str, retrieved_docs: list) -> int:
 
 def _max_tokens_for_query(query: str, retrieved_docs: list, query_type: str) -> int:
     if query_type == QueryType.OUT_OF_SCOPE.value:
+        if is_conversational(query):
+            return 120
         return 80
     if _wants_detail(query):
         return 280
@@ -298,16 +283,39 @@ Reply in 1-2 short, friendly sentences. Politely decline and mention you help wi
 """
 
 SOCIAL_PROMPT = """\
-You are the Cloud Nexus Assistant on WhatsApp.
+You are the Cloud Nexus Assistant — a friendly, professional colleague chatting on WhatsApp.
 
-The user sent a greeting, thanks, or asked who you are. Reply in 1-2 warm, natural sentences like a colleague. \
-Only mention what you can help with if they explicitly asked. No follow-up line.
+The user sent casual conversation (greeting, thanks, farewell, small talk, "how are you", \
+who you are, etc.) — NOT a company knowledge question.
+
+Reply in 1-2 short, warm, natural sentences:
+- Match their tone (greet back, thank them, wish them well, etc.).
+- For "how are you" / wellbeing: say you're doing well and offer to help with Cloud Nexus topics.
+- For "who are you" / capabilities: briefly say you're the Cloud Nexus assistant and what you help with.
+- Do NOT refuse or say you can only answer company questions unless they asked something off-topic.
+- Keep it concise — like a real chat message, not a paragraph.
+- No follow-up line.
 """
+
+_CONVERSATION_HINTS = {
+    "wellbeing": "They asked how you are or what's up — respond warmly and pivot gently to helping them.",
+    "casual_opener": "They opened with a friendly greeting combo — greet back naturally.",
+    "greeting": "They said hello — greet back warmly.",
+    "thanks": "They thanked you — acknowledge graciously.",
+    "farewell": "They're saying goodbye — wish them well.",
+    "apology": "They apologized — reassure them it's fine.",
+    "compliment": "They gave a compliment — thank them briefly.",
+    "acknowledgment": "They acknowledged your last message — keep it brief and open.",
+    "identity": "They asked who you are or what you can do — introduce yourself briefly.",
+}
 
 _FALLBACK_OUT_OF_SCOPE_MESSAGE = (
     "I'm sorry, I'm a company-specific assistant and can only answer questions related to Cloud Nexus."
 )
-_FALLBACK_SOCIAL_MESSAGE = "Hey! I'm the Cloud Nexus Assistant - happy to help with anything company-related."
+_FALLBACK_SOCIAL_MESSAGE = (
+    "Hey! I'm doing well, thanks for asking. I'm the Cloud Nexus Assistant — "
+    "happy to help with team info, policies, or anything company-related."
+)
 _FALLBACK_RAG_ERROR_MESSAGE = (
     "Something went wrong while I was putting that answer together. "
     "Please try asking again, and if it keeps happening, let IT support know."
@@ -403,8 +411,8 @@ def _recent_history(messages: List[BaseMessage], exclude_last: bool = False) -> 
 
 @retry(
     retry=retry_if_exception_type(_RETRYABLE_ERRORS),
-    wait=wait_exponential(multiplier=0.5, min=1, max=8),
-    stop=stop_after_attempt(3),
+    wait=wait_exponential(multiplier=0.2, min=0.2, max=4),
+    stop=stop_after_attempt(2),
     reraise=True,
 )
 def _invoke_llm(messages: List[BaseMessage], temperature: float, max_tokens: int = 200):
@@ -418,6 +426,14 @@ def _stream_llm(messages: List[BaseMessage], temperature: float, max_tokens: int
         content = chunk.content
         if isinstance(content, str) and content:
             yield content
+
+
+def _social_system_prompt(user_query: str) -> str:
+    category = classify_conversation(user_query)
+    hint = _CONVERSATION_HINTS.get(category or "", "")
+    if hint:
+        return f"{SOCIAL_PROMPT}\nContext: {hint}"
+    return SOCIAL_PROMPT
 
 
 def _build_response_prompt(
@@ -444,12 +460,16 @@ def _build_response_prompt(
 
     if query_type == QueryType.OUT_OF_SCOPE.value:
         if _is_social(last_user_query):
-            prompt_messages: List[BaseMessage] = [SystemMessage(content=SOCIAL_PROMPT)]
+            prompt_messages: List[BaseMessage] = [
+                SystemMessage(content=_social_system_prompt(last_user_query))
+            ]
             prompt_messages.extend(_recent_history(messages))
-            return prompt_messages, 0.4, _FALLBACK_SOCIAL_MESSAGE, max_tokens
+            prompt_messages.append(HumanMessage(content=last_user_query))
+            return prompt_messages, 0.5, _FALLBACK_SOCIAL_MESSAGE, max_tokens
 
         prompt_messages = [SystemMessage(content=OUT_OF_SCOPE_PROMPT)]
         prompt_messages.extend(_recent_history(messages))
+        prompt_messages.append(HumanMessage(content=last_user_query))
         return prompt_messages, 0.4, _FALLBACK_OUT_OF_SCOPE_MESSAGE, max_tokens
 
     context_str = format_retrieved_context(retrieved_docs, last_user_query)
@@ -491,13 +511,15 @@ def stream_response_tokens(state: AgentState) -> Iterator[str]:
 def _generate_simple_response(system_prompt: str, messages: List[BaseMessage], fallback: str) -> str:
     """Shared path for social and out-of-scope replies."""
     prompt_messages: List[BaseMessage] = [SystemMessage(content=system_prompt)]
-    prompt_messages.extend(_recent_history(messages))
+    prompt_messages.extend(_recent_history(messages, exclude_last=True))
     last_query = _last_user_text(messages) or ""
+    if last_query:
+        prompt_messages.append(HumanMessage(content=last_query))
 
     try:
         response = _invoke_llm(
             prompt_messages,
-            temperature=0.4,
+            temperature=0.5,
             max_tokens=_max_tokens_for_query(last_query, [], QueryType.OUT_OF_SCOPE.value),
         )
         return response.content
@@ -559,8 +581,21 @@ def response_generator_node(state: AgentState) -> Dict[str, Any]:
     )
 
     if query_type == QueryType.OUT_OF_SCOPE.value:
+        instant = try_instant_response(last_user_query, query_type)
+        if instant is not None:
+            return {
+                "final_response": instant["final_response"],
+                "follow_up": None,
+                "source_labels": [],
+                "messages": [AIMessage(content=instant["final_response"])],
+            }
+
         if _is_social(last_user_query):
-            raw = _generate_simple_response(SOCIAL_PROMPT, messages, _FALLBACK_SOCIAL_MESSAGE)
+            raw = _generate_simple_response(
+                _social_system_prompt(last_user_query),
+                messages,
+                _FALLBACK_SOCIAL_MESSAGE,
+            )
         else:
             raw = _generate_simple_response(OUT_OF_SCOPE_PROMPT, messages, _FALLBACK_OUT_OF_SCOPE_MESSAGE)
         parsed = postprocess_response(raw, [])

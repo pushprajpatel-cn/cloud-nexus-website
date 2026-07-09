@@ -43,14 +43,71 @@ class BM25Store:
         self._documents = documents
         self._tokenized = [self._tokenize(doc.page_content) for doc in documents]
         self._bm25 = BM25Okapi(self._tokenized)
+        self._metadata_index = self._build_metadata_index(documents)
         logger.info("BM25Store: indexed %d documents.", len(documents))
+
+    @classmethod
+    def from_tokenized(cls, documents: List[Document], tokenized: List[List[str]]) -> "BM25Store":
+        """Rehydrate from a persisted lookup index without re-tokenizing."""
+        store = cls.__new__(cls)
+        store._documents = documents
+        store._tokenized = tokenized
+        store._bm25 = BM25Okapi(tokenized)
+        store._metadata_index = store._build_metadata_index(documents)
+        logger.info("BM25Store: loaded %d documents from lookup index.", len(documents))
+        return store
+
+    @staticmethod
+    def _build_metadata_index(documents: List[Document]) -> dict[tuple, list[int]]:
+        """Map metadata key/value pairs to document indices for filtered search."""
+        index: dict[tuple, list[int]] = {}
+        for i, doc in enumerate(documents):
+            meta = doc.metadata or {}
+            for key, value in meta.items():
+                if isinstance(value, list):
+                    for item in value:
+                        if isinstance(item, str):
+                            index.setdefault((key, item.lower()), []).append(i)
+                        elif isinstance(item, (int, float, bool)):
+                            index.setdefault((key, item), []).append(i)
+                elif isinstance(value, str):
+                    index.setdefault((key, value.lower()), []).append(i)
+                elif isinstance(value, (int, float, bool)):
+                    index.setdefault((key, value), []).append(i)
+        return index
 
     @staticmethod
     def _tokenize(text: str) -> List[str]:
         """Simple whitespace + lowercase tokenisation. Extend if needed."""
         return text.lower().split()
 
-    def search(self, query: str, k: int = 20) -> List[Tuple[Document, float]]:
+    def _candidate_indices(self, metadata_filter: dict | None) -> list[int] | None:
+        """Return document indices matching metadata_filter, or None for full corpus."""
+        if not metadata_filter:
+            return None
+
+        candidate_sets: list[set[int]] = []
+        for key, value in metadata_filter.items():
+            lookup_val = value.lower() if isinstance(value, str) else value
+            indices = self._metadata_index.get((key, lookup_val))
+            if not indices:
+                return []
+            candidate_sets.append(set(indices))
+
+        if not candidate_sets:
+            return None
+
+        result = candidate_sets[0]
+        for s in candidate_sets[1:]:
+            result &= s
+        return sorted(result)
+
+    def search(
+        self,
+        query: str,
+        k: int = 20,
+        metadata_filter: dict | None = None,
+    ) -> List[Tuple[Document, float]]:
         """
         Return top-k documents by BM25 score.
 
@@ -58,6 +115,7 @@ class BM25Store:
         ----------
         query : raw query string
         k     : number of results
+        metadata_filter : optional metadata equality filter (scores only matching docs)
 
         Returns
         -------
@@ -66,21 +124,31 @@ class BM25Store:
         Returns empty list if all scores are zero (no keyword overlap).
         """
         tokenized_query = self._tokenize(query)
-        raw_scores = self._bm25.get_scores(tokenized_query)
+        candidate_indices = self._candidate_indices(metadata_filter)
+        all_scores = self._bm25.get_scores(tokenized_query)
+
+        if candidate_indices is not None:
+            if not candidate_indices:
+                return []
+            raw_scores = np.array([all_scores[i] for i in candidate_indices], dtype=np.float32)
+            doc_indices = candidate_indices
+        else:
+            raw_scores = all_scores
+            doc_indices = list(range(len(all_scores)))
 
         if len(raw_scores) == 0:
             return []
 
         max_score = float(np.max(raw_scores))
         if max_score == 0.0:
-            return []  # No keyword overlap at all
+            return []
 
         k = min(k, len(raw_scores))
-        top_indices = np.argpartition(raw_scores, -k)[-k:]
-        top_indices = top_indices[np.argsort(raw_scores[top_indices])[::-1]]
+        top_positions = np.argpartition(raw_scores, -k)[-k:]
+        top_positions = top_positions[np.argsort(raw_scores[top_positions])[::-1]]
 
         return [
-            (self._documents[i], float(raw_scores[i]) / max_score)
-            for i in top_indices
+            (self._documents[doc_indices[i]], float(raw_scores[i]) / max_score)
+            for i in top_positions
             if raw_scores[i] > 0
         ]

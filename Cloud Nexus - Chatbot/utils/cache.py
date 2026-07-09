@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import hashlib
 import logging
+import threading
 import time
-from typing import Any, Literal
+from typing import Any, Literal, Sequence
 
 import diskcache
 import numpy as np
@@ -30,17 +31,32 @@ def _exact_key(query: str, history_hash: str = "") -> str:
     return hashlib.md5(normalized.encode(), usedforsecurity=False).hexdigest()
 
 
-def _embed_query_normalized(query: str) -> np.ndarray:
-    from vector_store.database import get_embeddings
-
-    vec = np.array(get_embeddings().embed_query(query), dtype=np.float32)
-    norm = float(np.linalg.norm(vec))
+def _normalize_embedding(vec: Sequence[float]) -> np.ndarray:
+    arr = np.array(vec, dtype=np.float32)
+    norm = float(np.linalg.norm(arr))
     if norm > 0:
-        vec /= norm
-    return vec
+        arr /= norm
+    return arr
 
 
-def lookup_cache(query: str, history_hash: str = "") -> tuple[dict[str, Any], CacheKind] | tuple[None, None]:
+def _embed_query_normalized(
+    query: str,
+    query_embedding: Sequence[float] | None = None,
+) -> np.ndarray:
+    if query_embedding is not None:
+        return _normalize_embedding(query_embedding)
+
+    from utils.embedding_context import get_request_query_embedding
+
+    vec = get_request_query_embedding(query)
+    return _normalize_embedding(vec)
+
+
+def lookup_cache(
+    query: str,
+    history_hash: str = "",
+    query_embedding: Sequence[float] | None = None,
+) -> tuple[dict[str, Any], CacheKind] | tuple[None, None]:
     """Try exact match first, then semantic paraphrase match."""
     key = _exact_key(query, history_hash)
     exact = _exact_cache.get(key, default=None)
@@ -51,7 +67,7 @@ def lookup_cache(query: str, history_hash: str = "") -> tuple[dict[str, Any], Ca
         return None, None
 
     try:
-        query_vec = _embed_query_normalized(query)
+        query_vec = _embed_query_normalized(query, query_embedding)
     except Exception:
         logger.exception("Semantic cache embedding failed.")
         return None, None
@@ -75,17 +91,43 @@ def lookup_cache(query: str, history_hash: str = "") -> tuple[dict[str, Any], Ca
     return None, None
 
 
-def store_cache(query: str, value: dict[str, Any], history_hash: str = "") -> None:
+def _store_cache_sync(
+    query: str,
+    value: dict[str, Any],
+    history_hash: str = "",
+    query_embedding: Sequence[float] | None = None,
+) -> None:
     key = _exact_key(query, history_hash)
     _exact_cache.set(key, value, expire=CACHE_TTL_SECONDS)
 
     try:
-        emb = _embed_query_normalized(query)
+        emb = _embed_query_normalized(query, query_embedding)
         _semantic_entries.append((emb, value, time.time()))
         if len(_semantic_entries) > _MAX_SEMANTIC_ENTRIES:
             _semantic_entries.pop(0)
     except Exception:
         logger.exception("Failed to store semantic cache entry.")
+
+
+def store_cache(
+    query: str,
+    value: dict[str, Any],
+    history_hash: str = "",
+    *,
+    query_embedding: Sequence[float] | None = None,
+    background: bool = True,
+) -> None:
+    """Persist a response; semantic indexing can run in a background thread."""
+    if background:
+        threading.Thread(
+            target=_store_cache_sync,
+            args=(query, value, history_hash),
+            kwargs={"query_embedding": query_embedding},
+            daemon=True,
+        ).start()
+        return
+
+    _store_cache_sync(query, value, history_hash, query_embedding=query_embedding)
 
 
 def invalidate_all() -> None:
@@ -94,8 +136,12 @@ def invalidate_all() -> None:
 
     try:
         from vector_store.database import invalidate_retrieval_caches
+        from utils.retrieval_cache import invalidate_retrieval_cache
+        from agents.direct_lookup import invalidate_direct_lookup_cache
 
         invalidate_retrieval_caches()
+        invalidate_retrieval_cache()
+        invalidate_direct_lookup_cache()
     except ImportError:
         pass
 

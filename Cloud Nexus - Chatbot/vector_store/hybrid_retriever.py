@@ -2,20 +2,11 @@
 vector_store/hybrid_retriever.py
 
 Combines FAISS (vector) and BM25 (keyword) retrieval using
-Reciprocal Rank Fusion (RRF).
+Reciprocal Rank Fusion (RRF) — production replacement for cross-encoder reranking.
 
-Why RRF instead of score interpolation?
-  - Vector scores and BM25 scores are on different scales
-  - RRF operates on *ranks*, not raw scores — robust to scale differences
-  - No weight hyperparameter to tune (single k parameter, default 60)
-
-Reference: Cormack et al. "Reciprocal rank fusion outperforms condorcet
-and individual rank learning methods." SIGIR 2009.
-
-Usage:
-    retriever = HybridRetriever(faiss_db=db, bm25_store=bm25)
-    results = retriever.retrieve(query="Who is the CTO?", k=20)
-    # returns List[Document]
+Over-fetches candidates from each retriever, fuses by rank, and returns the
+top-N documents with fusion scores attached. For a small company corpus this
+matches reranker quality without the 200–800ms cross-encoder latency.
 """
 
 from __future__ import annotations
@@ -28,32 +19,22 @@ from langchain_core.documents import Document
 
 logger = logging.getLogger(__name__)
 
-# Reuse threads across requests — FAISS and BM25 are independent I/O/CPU work.
 _SEARCH_EXECUTOR = ThreadPoolExecutor(max_workers=2, thread_name_prefix="hybrid_search")
 
 
 def _reciprocal_rank_fusion(
     rankings: List[List[Tuple[Document, float]]],
     k: int = 60,
-) -> List[Document]:
+) -> List[Tuple[Document, float]]:
     """
-    Merge multiple ranked lists of (Document, score) using RRF.
-
-    Parameters
-    ----------
-    rankings : list of ranked result lists (each from one retriever)
-    k        : RRF constant (default 60, per the original paper)
-
-    Returns
-    -------
-    List[Document] sorted by descending fused RRF score, deduplicated
-    by page_content.
+    Merge multiple ranked lists using RRF. Returns (Document, fusion_score) pairs
+    sorted by descending fused score, deduplicated by page_content.
     """
     rrf_scores: Dict[str, Tuple[float, Document]] = {}
 
     for ranked_list in rankings:
         for rank, (doc, _score) in enumerate(ranked_list, start=1):
-            key = doc.page_content  # use content as identity
+            key = doc.page_content
             rrf_contribution = 1.0 / (k + rank)
             if key in rrf_scores:
                 rrf_scores[key] = (
@@ -63,18 +44,22 @@ def _reciprocal_rank_fusion(
             else:
                 rrf_scores[key] = (rrf_contribution, doc)
 
-    sorted_docs = sorted(rrf_scores.values(), key=lambda x: x[0], reverse=True)
-    return [doc for _score, doc in sorted_docs]
+    sorted_pairs = sorted(rrf_scores.values(), key=lambda x: x[0], reverse=True)
+    return [(doc, score) for score, doc in sorted_pairs]
+
+
+def _attach_fusion_score(doc: Document, fusion_score: float) -> Document:
+    """Return a copy with fusion_score / score metadata for downstream formatting."""
+    new_meta = {
+        **(doc.metadata or {}),
+        "fusion_score": round(fusion_score, 4),
+        "score": round(fusion_score, 4),
+    }
+    return Document(page_content=doc.page_content, metadata=new_meta)
 
 
 class HybridRetriever:
-    """
-    Combines FAISS vector search and BM25 keyword search.
-
-    Parameters
-    ----------
-    bm25_store: BM25Store instance built from the same document list
-    """
+    """FAISS + BM25 hybrid retrieval with RRF fusion."""
 
     def __init__(self, bm25_store) -> None:
         self.bm25_store = bm25_store
@@ -82,32 +67,42 @@ class HybridRetriever:
     def retrieve(
         self,
         query: str,
-        k: int = 20,
+        top_n: int = 5,
+        candidate_k: int | None = None,
         metadata_filter: dict | None = None,
+        query_embedding: list | None = None,
+        *,
+        k: int | None = None,
     ) -> List[Document]:
         """
-        Retrieve top-k documents using hybrid RRF fusion.
+        Retrieve top-N documents using hybrid RRF fusion.
 
         Parameters
         ----------
         query           : user query
-        k               : final number of candidates to return
-        metadata_filter : optional filter dict passed to FAISS filtered_search
-
-        Returns
-        -------
-        List[Document] — unique, fused, not yet reranked.
-        Pass this list to Reranker.rerank() in the next step.
+        top_n           : final number of documents to return
+        candidate_k     : candidates fetched per retriever before fusion
+                          (defaults to max(top_n * 3, 15))
+        metadata_filter : optional metadata filter for FAISS/BM25
+        k               : deprecated alias for top_n (backward compatibility)
         """
         from vector_store.database import filtered_search
+
+        if k is not None:
+            top_n = k
+        if candidate_k is None:
+            candidate_k = max(top_n * 3, 15)
 
         vector_future = _SEARCH_EXECUTOR.submit(
             filtered_search,
             query,
-            k,
+            candidate_k,
             metadata_filter,
+            query_embedding,
         )
-        bm25_future = _SEARCH_EXECUTOR.submit(self.bm25_store.search, query, k)
+        bm25_future = _SEARCH_EXECUTOR.submit(
+            self.bm25_store.search, query, candidate_k, metadata_filter
+        )
 
         vector_results: List[Tuple[Document, float]] = []
         bm25_results: List[Tuple[Document, float]] = []
@@ -129,6 +124,12 @@ class HybridRetriever:
         fused = _reciprocal_rank_fusion([vector_results, bm25_results])
         logger.debug(
             "Hybrid retrieval: vector=%d, bm25=%d, fused=%d, returning=%d",
-            len(vector_results), len(bm25_results), len(fused), min(k, len(fused)),
+            len(vector_results),
+            len(bm25_results),
+            len(fused),
+            min(top_n, len(fused)),
         )
-        return fused[:k]
+        return [
+            _attach_fusion_score(doc, score)
+            for doc, score in fused[:top_n]
+        ]

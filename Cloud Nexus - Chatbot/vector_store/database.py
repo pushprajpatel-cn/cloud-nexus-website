@@ -51,12 +51,14 @@ class _QueryEmbeddingCache:
 
 
 def _get_faiss_path() -> str:
-    return settings.PERSIST_DIRECTORY
+    return settings.LOOKUP_INDEX_PATH
 
 
 def _get_documents_path() -> str:
     """Path to persisted documents pickle file."""
-    return os.path.join(settings.PERSIST_DIRECTORY, "documents.pkl")
+    from vector_store.lookup_index import get_documents_path
+
+    return str(get_documents_path())
 
 
 def _cleanup_vector_path(path: str) -> None:
@@ -103,8 +105,10 @@ def invalidate_retrieval_caches() -> None:
 
     try:
         from agents.retrieval_agent import invalidate_hybrid_retriever_cache
+        from utils.retrieval_cache import invalidate_retrieval_cache
 
         invalidate_hybrid_retriever_cache()
+        invalidate_retrieval_cache()
     except ImportError:
         pass
 
@@ -114,7 +118,7 @@ def get_vector_store() -> FAISS:
     global _vector_store
     if _vector_store is None:
         embeddings = get_embeddings()
-        os.makedirs(settings.PERSIST_DIRECTORY, exist_ok=True)
+        os.makedirs(settings.LOOKUP_INDEX_PATH, exist_ok=True)
         faiss_path = _get_faiss_path()
 
         logger.info(f"Initializing FAISS store at: {faiss_path}")
@@ -268,10 +272,18 @@ def add_documents_to_store(file_path: str, documents: List[Document]) -> Tuple[i
         db.add_documents(documents)
         _persist_vector_store(db)
         
-        # Reload all documents and persist for BM25
+        # Reload all documents and persist for BM25 lookup index
         all_docs = _get_all_documents_from_store(db)
         _persist_documents(all_docs)
         invalidate_retrieval_caches()
+
+        try:
+            from vector_store.bm25_store import BM25Store
+            from vector_store.lookup_index import ensure_lookup_index
+
+            ensure_lookup_index(BM25Store(all_docs))
+        except Exception:
+            logger.exception("Failed to persist BM25 lookup index after ingest.")
 
         return num_deleted, len(documents)
     except Exception as e:
@@ -297,6 +309,7 @@ def filtered_search(
     query: str,
     k: int = 20,
     metadata_filter: dict | None = None,
+    query_embedding: list | None = None,
 ) -> list:
     """
     Vector similarity search with optional post-retrieval metadata filtering.
@@ -322,10 +335,13 @@ def filtered_search(
     similarity_search_with_score.
     """
     db = get_vector_store()
-    query_embedding = get_embeddings().embed_query(query)
+    if query_embedding is None:
+        from utils.embedding_context import get_request_query_embedding
+
+        query_embedding = get_request_query_embedding(query)
 
     def _search_by_vector(k_search: int) -> list:
-        return db.similarity_search_by_vector_with_score(query_embedding, k=k_search)
+        return db.similarity_search_with_score_by_vector(query_embedding, k=k_search)
 
     if not metadata_filter:
         return _search_by_vector(k)

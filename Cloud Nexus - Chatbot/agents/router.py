@@ -53,7 +53,8 @@ from langchain_core.prompts import ChatPromptTemplate
 from pydantic import BaseModel, Field
 from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_exponential
 
-from config.settings import get_llm
+from config.settings import get_llm, ROUTER_SKIP_LLM
+from agents.conversation import is_conversational
 from agents.state import AgentState
 
 logger = logging.getLogger(__name__)
@@ -119,8 +120,11 @@ _COMPANY_PATTERN = re.compile(
     r"who is|who's|who are|what is|how many|how much|tell me|list|describe|explain|"
     r"tell me about|contact|email|phone|team|department|role|"
     r"leave policy|vacation|benefits|holiday|shift|onboarding|process|policy|"
-    r"service[s]?|offering|stack|cloud nexus|employee|intern|hiring|career|"
-    r"pricing|office hours|devops|beyonders|bda|cto|ceo|hr|wfh|pto"
+    r"service[s]?|offering|stack|cloud nexus|cloudnexus|employee|intern|hiring|career|"
+    r"pricing|office hours|devops|beyonders|bda|cto|ceo|hr|wfh|pto|"
+    r"where is|which team|can i|do we|does the|our company|company|nexus|"
+    r"salary|work from home|calendar|schedule|reporting|manager|skill[s]?|"
+    r"project[s]?|client[s]?|website|vision|mission|founder|job opening|opening[s]?"
     r")\b",
     re.IGNORECASE,
 )
@@ -183,7 +187,7 @@ def _fast_path_classification(text: str) -> Optional[QueryType]:
     Returns None when the LLM should decide instead.
     """
     q = text.strip()
-    if _GREETING_PATTERN.match(q):
+    if is_conversational(q) or _GREETING_PATTERN.match(q):
         return QueryType.OUT_OF_SCOPE
     if _OUT_OF_SCOPE_PATTERN.search(q):
         return QueryType.OUT_OF_SCOPE
@@ -198,8 +202,8 @@ def _log_preview(text: str) -> str:
 
 @retry(
     retry=retry_if_exception_type(_RETRYABLE_ERRORS),
-    wait=wait_exponential(multiplier=0.5, min=1, max=8),
-    stop=stop_after_attempt(3),
+    wait=wait_exponential(multiplier=0.2, min=0.2, max=4),
+    stop=stop_after_attempt(2),
     reraise=True,
 )
 def _classify_with_llm(user_query: str) -> QueryType:
@@ -211,8 +215,8 @@ def _classify_with_llm(user_query: str) -> QueryType:
 
 @retry(
     retry=retry_if_exception_type(_RETRYABLE_ERRORS),
-    wait=wait_exponential(multiplier=0.5, min=1, max=8),
-    stop=stop_after_attempt(3),
+    wait=wait_exponential(multiplier=0.2, min=0.2, max=4),
+    stop=stop_after_attempt(2),
     reraise=True,
 )
 async def _aclassify_with_llm(user_query: str) -> QueryType:
@@ -247,6 +251,13 @@ def router_node(state: AgentState) -> Dict[str, Any]:
         logger.info("Router fast-path matched: %s", fast_result.value)
         return {"query_type": fast_result.value}
 
+    if ROUTER_SKIP_LLM:
+        if is_conversational(user_query):
+            logger.info("Router treating ambiguous query as out_of_scope (conversational).")
+            return {"query_type": QueryType.OUT_OF_SCOPE.value}
+        logger.info("Router defaulting ambiguous query to company_query (ROUTER_SKIP_LLM=true).")
+        return {"query_type": QueryType.COMPANY_QUERY.value}
+
     try:
         route = _classify_with_llm(user_query)
         logger.info("Routed query to: %s", route.value)
@@ -270,6 +281,13 @@ async def arouter_node(state: AgentState) -> Dict[str, Any]:
     if fast_result is not None:
         logger.info("Router fast-path matched: %s", fast_result.value)
         return {"query_type": fast_result.value}
+
+    if ROUTER_SKIP_LLM:
+        if is_conversational(user_query):
+            logger.info("Router treating ambiguous query as out_of_scope (conversational).")
+            return {"query_type": QueryType.OUT_OF_SCOPE.value}
+        logger.info("Router defaulting ambiguous query to company_query (ROUTER_SKIP_LLM=true).")
+        return {"query_type": QueryType.COMPANY_QUERY.value}
 
     try:
         route = await _aclassify_with_llm(user_query)

@@ -27,6 +27,6 @@ print(f"✅ BM25 top result: {results[0][0].page_content[:60]!r}  score={results
 vector_results = [(docs[0], 0.9), (docs[2], 0.7), (docs[1], 0.5)]
 bm25_results   = [(docs[0], 1.0), (docs[1], 0.8), (docs[3], 0.3)]
 fused = _reciprocal_rank_fusion([vector_results, bm25_results])
-assert fused[0].page_content == docs[0].page_content, "RRF top doc should be Yash Singh (top in both)"
-print(f"✅ RRF top result: {fused[0].page_content[:60]!r}")
+assert fused[0][0].page_content == docs[0].page_content, "RRF top doc should be Yash Singh (top in both)"
+print(f"✅ RRF top result: {fused[0][0].page_content[:60]!r}")
 print("\n✅ Hybrid search validation passed.")
