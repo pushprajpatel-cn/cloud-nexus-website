@@ -24,7 +24,7 @@ export default function WhatsAppButton() {
       aria-label="Chat with CloudNexus on WhatsApp"
       className="
         fixed
-        bottom-35
+        bottom-18
         right-7
         z-5
         flex
@@ -44,7 +44,6 @@ export default function WhatsAppButton() {
         focus:outline-none
         focus:ring-4
         focus:ring-green-300
-        animate-bounce
       "
     >
       <FaWhatsapp className="text-3xl" />
