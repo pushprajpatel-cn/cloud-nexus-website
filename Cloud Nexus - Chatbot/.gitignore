@@ -61,3 +61,8 @@ logs/
 # Project specific
 *.tmp
 .temp/
+
+# Cache files
+.cache/
+
+

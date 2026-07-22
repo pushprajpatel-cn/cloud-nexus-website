@@ -49,8 +49,7 @@ services:
 
       ADMIN_OTP_EXPOSE_DEV_CODE: "false"
 
-      # When the chatbot container is running: http://chatbot:8000
-      # When the chatbot runs on the host machine: http://host.docker.internal:8000
+     
       CHATBOT_SERVICE_URL: ${CHATBOT_SERVICE_URL:-http://chatbot:8000}
 
     depends_on:

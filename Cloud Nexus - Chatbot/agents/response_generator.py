@@ -346,7 +346,6 @@ def _parse_follow_up(text: str) -> tuple[str, str | None]:
         follow_up = follow_up.rstrip(".") + "?"
     return body, follow_up or None
 
-
 def postprocess_response(text: str, retrieved_docs: list | None = None) -> dict[str, Any]:
     """Normalize response text and extract follow-up + source metadata for the API."""
     cleaned = _strip_source_refs(text)
