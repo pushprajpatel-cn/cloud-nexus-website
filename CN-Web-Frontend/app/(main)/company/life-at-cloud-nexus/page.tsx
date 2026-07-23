@@ -67,11 +67,11 @@ const eventsByYear: Record<YearKey, CultureEvent[]> = {
       excerpt:
         "Dive into fun and make unforgettable memories at our Pool Party. Enjoy a refreshing atmosphere, great music, delicious food, and exciting moments with friends and family. Whether you're relaxing by the pool or joining the celebrations, it's the perfect way to unwind and have a splash of joy.",
       collageSrcs: [
-        "/images/poolparty/poolparty1.png",
-        "/images/poolparty/poolparty2.png",
-        "/images/poolparty/poolparty3.png",
-        "/images/poolparty/poolparty4.png",
-        "/images/poolparty/poolparty5.png",
+        "/images/poolParty/poolparty1.png",
+        "/images/poolParty/poolparty2.png",
+        "/images/poolParty/poolparty3.png",
+        "/images/poolParty/poolparty4.png",
+        "/images/poolParty/poolparty5.png",
       ],
     },
 
@@ -203,7 +203,7 @@ const eventsByYear: Record<YearKey, CultureEvent[]> = {
         "/images/staff/group.png",
         "/images/staff/group2.png",
         "/images/staff/staff.png",
-        "/images/staff/aunty.png",
+        "/images/staff/group3.png",
         "/images/staff/group1.png",
       ],
     },
